@@ -8,7 +8,7 @@ tags:
   - Home Assistant
   - ESP-Weaver
   - IoT
-summary: "ESP-Weaver is Espressif's official Home Assistant integration for ESP RainMaker devices. YAML-based product Profiles map RainMaker parameters to Home Assistant entities, enabling local control, automations, and MCP-based AI interactions without changing the existing firmware."
+summary: "ESP-Weaver is Espressif's official Home Assistant integration for ESP RainMaker Classic devices. YAML-based product Profiles map RainMaker parameters to Home Assistant entities, enabling local control, automations, and MCP-based AI interactions without changing the existing firmware."
 ---
 ESP RainMaker is Espressif's end-to-end platform for smart devices. It covers device model definition, application development, and device management. With the ESP RainMaker SDK, developers can define device models and use built-in cloud connectivity, state synchronization, and OTA updates while focusing on their application logic.
 
@@ -18,7 +18,7 @@ Home Assistant provides one such option. The open-source platform brings devices
 
 RainMaker and Home Assistant use different device models. RainMaker follows a `Node` → `Device` → `Parameter` structure, while Home Assistant represents capabilities through entities on platforms such as `light`, `sensor`, and `switch`. Each platform has its own states and attributes. Implementing and maintaining these mappings separately for every product adds development and maintenance work.
 
-ESP-Weaver is Espressif's solution for connecting products built with ESP RainMaker to Home Assistant locally, without changing their existing firmware architecture.
+ESP-Weaver is Espressif's solution for connecting products built with ESP RainMaker to Home Assistant locally, without changing their existing firmware. ESP-Weaver currently supports ESP RainMaker Classic only. Support for ESP RainMaker Neo is planned for a future release.
 
 ## What Is ESP-Weaver?
 ESP-Weaver is Espressif's official local integration for Home Assistant. It translates between RainMaker and Home Assistant without modifying firmware application logic or requiring custom Home Assistant integration code. Each product's Home Assistant entities are defined in a YAML-based product Profile.
