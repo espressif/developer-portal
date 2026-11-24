@@ -1,6 +1,6 @@
 ---
 title: "Espressif Introduces ESP-Weaver: Bringing ESP RainMaker Devices to Home Assistant"
-date: 2026-11-23
+date: 2026-11-27
 authors:
   - "esp-rainmaker-team"
 tags:
@@ -8,7 +8,7 @@ tags:
   - Home Assistant
   - ESP-Weaver
   - IoT
-summary: "ESP-Weaver is Espressif's official Home Assistant integration for ESP RainMaker Classic devices. YAML-based product Profiles map RainMaker parameters to Home Assistant entities, enabling local control, automations, and MCP-based AI interactions without changing the existing firmware."
+summary: "ESP-Weaver is Espressif's official Home Assistant integration for ESP RainMaker Classic devices. YAML-based product Profiles map RainMaker parameters to Home Assistant entities, enabling local control, and automations without changing the existing firmware."
 ---
 ESP RainMaker is Espressif's end-to-end platform for smart devices. It covers device model definition, application development, and device management. With the ESP RainMaker SDK, developers can define device models and use built-in cloud connectivity, state synchronization, and OTA updates while focusing on their application logic.
 
