@@ -1,15 +1,14 @@
 ---
 title: "Building a Bluetooth ESL System with ESP32: From Device Association to PAwR Group Control"
-date: "2026-11-16"
+date: "2026-12-01"
 authors:
   - "yuan-mingfu"
 tags:
   - ESP-IDF
   - Bluetooth LE
-  - ESL
   - PAwR
   - Low Power
-summary: "Explore the Bluetooth Electronic Shelf Label Profile and how ESP-IDF and esp-iot-solution support access points, tags, PAwR, EAD, PAST, and image transfer for standardized, low-power, recoverable ESL systems."
+summary: "Explore the Bluetooth Electronic Shelf Label Profile and how Espressif's ESP-IDF and ESP-IoT-Solution support ESL development. This article explains how an ESL system works and how to evaluate access point and tag examples on ESP32 development boards."
 ---
 
 Large supermarkets can have thousands or even tens of thousands of electronic shelf labels (ESLs). Stores need to update prices quickly while expecting each battery-powered label to operate for years. Traditional ESL systems often use proprietary wireless protocols. This can tie access points, labels, and backends to a single vendor, raising costs and limiting hardware choices.
@@ -20,9 +19,9 @@ Large supermarkets can have thousands or even tens of thousands of electronic sh
     caption="Illustration of electronic shelf labels on a supermarket shelf."
     >}}
 
-The Bluetooth SIG's Electronic Shelf Label Profile (ESL Profile) defines a standardized device model, addressing scheme, commands, and security mechanisms for electronic shelf labels. It combines Generic Attribute Profile (GATT) connections for device setup with Periodic Advertising with Responses (PAwR) for low-power group communication.
+The Bluetooth SIG's [Electronic Shelf Label Profile](https://www.bluetooth.com/specifications/specs/electronic-shelf-label-profile-1-0-1/) (ESL Profile) defines a standardized device model, addressing scheme, commands, and security mechanisms for electronic shelf labels. It combines Generic Attribute Profile (GATT) connections for device setup with Periodic Advertising with Responses (PAwR) for low-power group communication.
 
-Espressif's esp-iot-solution includes an ESL Service, an ESL Profile, and complete access point (AP) and tag examples. This article explains how these components work together and how developers can use them to build ESL products.
+Espressif's [ESP-IoT-Solution](https://github.com/espressif/esp-iot-solution) is an open-source collection of components and examples for ESP-based IoT products. It includes an ESL Service, an ESL Profile, and access point (AP) and tag examples. This article explains how these components work together and how developers can use them to build ESL products.
 
 > [!NOTE]
 > The ESL Profile defines standardized device behavior using Bluetooth LE capabilities such as PAwR. Availability depends on the target chip and ESP-IDF version. This article refers to the current Bluetooth LE ESL examples in `esp-iot-solution`.
@@ -167,7 +166,7 @@ The specification defines no additional optional properties for these characteri
 
 ## ESL Examples in esp-iot-solution
 
-`esp-iot-solution` separates standard protocol capabilities from product applications, so developers do not need to build and maintain the ESL GATT attribute table, EAD encapsulation, or PAwR lifecycle from scratch. In the example, the phone communicates with the AP using Nordic UART Service (NUS) and JSON Lines (JSONL). The diagram also shows the L2CAP CoC used for image data and the hardware abstraction layer (HAL) used to access peripherals.
+The [ESL Profile component](https://docs.espressif.com/projects/esp-iot-solution/en/latest/bluetooth/ble_eslp.html) separates standard protocol capabilities from product applications, so developers do not need to build and maintain the ESL GATT attribute table, EAD encapsulation, or PAwR lifecycle from scratch. In the example, the phone communicates with the AP using Nordic UART Service (NUS) and JSON Lines (JSONL). The diagram also shows the L2CAP CoC used for image data and the hardware abstraction layer (HAL) used to access peripherals.
 
 ```mermaid
 flowchart TB
@@ -184,14 +183,16 @@ flowchart TB
     OTSSERVER --> STORE
 ```
 
-The solution includes:
+The diagram shows the following roles and components:
 
-- **ESL Service:** Exposes the standard GATT service and device capabilities.
-- **ESL Profile:** Provides AP and tag roles, commands, responses, a state machine, EAD, and PAwR support.
-- **Object Transfer Service (OTS):** An independent GATT service used to transfer image objects between the AP and tag.
-- **BLE Connection Manager:** Manages connections, advertising, security procedures, and periodic synchronization transfer.
-- **AP application:** Manages tag inventory, business commands, images, and recovery.
-- **Tag product adaptation:** Connects displays, LEDs, sensors, non-volatile storage (NVS), and the image partition.
+- **ESP BLE App or Backend:** Supplies content and device tasks to the AP. The example uses NUS and JSONL for communication with the phone app.
+- **ESL AP Application:** Manages tag inventory, commands, images, and recovery.
+- **ESL Profile - AP Role and ESL Profile - Tag Role:** Handle ESL commands, responses, addressing, EAD, and lifecycle transitions. The tag role exposes the ESL Service and its device capabilities.
+- **OTS Client and OTS Server:** Manage image objects over GATT and transfer their contents over L2CAP CoC.
+- **Display / LED / Sensor HAL:** Connects tag operations to product-specific peripherals.
+- **Association and Image Storage:** Stores association information and image data using non-volatile storage (NVS) and an image partition.
+
+The underlying BLE Connection Manager supports connections, advertising, security procedures, and periodic synchronization transfer.
 
 The component uses a shared state machine model for the AP's record of remote state and the tag's local state, helping keep lifecycle behavior consistent.
 
@@ -401,7 +402,9 @@ The example assigns those roles as follows:
 - **Access point:** `ble_esl_ap` on one development board.
 - **ESL tag:** `ble_esl_tag` on a second board connected to an SSD1680 e-paper display.
 
-For an initial evaluation, use two ESP32-C6 development boards. This setup does not require a preview target.
+For an initial evaluation, this article uses two ESP32-C6 development boards: one AP and one tag. This combination has an SSD1680 tag display preset and does not require a preview target.
+
+The [ESL example README](https://github.com/espressif/esp-iot-solution/blob/master/examples/bluetooth/ble_profiles/ble_esl/README.md) also lists ESP32-H4 and ESP32-S31 as AP targets with preview support. The tag example has an SSD1680 display preset for ESP32-H4, while ESP32-S31 uses a mock display by default. Check the README for current target status, ESP-IDF requirements, and display support before choosing another board. Bluetooth LE support alone does not establish that a target and software version support the PAwR features used by the examples.
 
 ### Prepare Hardware and Software
 
