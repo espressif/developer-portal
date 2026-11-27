@@ -1,8 +1,8 @@
 /*
-  Loads Mermaid from CDN, renders every `.mermaid` block, and makes each
-  diagram click-to-enlarge. The live SVG is moved into a lightbox so labels
-  drawn with foreignObject stay intact. Opening and closing scale and slide
-  the diagram the way figure zoom does.
+  Loads Mermaid from CDN and renders every `.mermaid` block. A corner button
+  enlarges the live SVG in a lightbox so labels drawn with foreignObject stay
+  intact. The diagram itself stays selectable until that button is used.
+  Opening and closing scale and slide the diagram the way figure zoom does.
 */
 
 import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs';
@@ -107,7 +107,8 @@ function finishClose() {
   unlockScroll();
   session = null;
   phase = 'closed';
-  pre.focus({ preventScroll: true });
+  const button = pre.querySelector('.mermaid-zoom-button');
+  if (button) button.focus({ preventScroll: true });
 }
 
 function playZoom(svg, from, to, gen, done) {
@@ -213,24 +214,41 @@ function openLightbox(pre) {
   animateZoom(svg, from, to, gen, settle);
 }
 
-document.querySelectorAll('.mermaid[data-processed]').forEach((pre) => {
-  pre.tabIndex = 0;
-  pre.title = 'Click to enlarge';
+function createZoomButton(pre) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'mermaid-zoom-button';
+  button.title = 'Enlarge diagram';
+  button.setAttribute('aria-label', 'Enlarge diagram');
+  button.innerHTML = [
+    '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"',
+    ' fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">',
+    '<path d="M10 10 4 4"/><path d="M4 9V4h5"/>',
+    '<path d="M14 10 20 4"/><path d="M20 9V4h-5"/>',
+    '<path d="M10 14 4 20"/><path d="M4 15v5h5"/>',
+    '<path d="M14 14 20 20"/><path d="M20 15v5h-5"/>',
+    '</svg>',
+  ].join('');
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    openLightbox(pre);
+  });
+  pre.append(button);
+}
 
-  // A tap on the drawing often never becomes a click: iOS does not synthesize
-  // one for SVG (or for HTML inside a foreignObject). touchend still arrives.
-  // The following click is ignored so the diagram does not open and close again.
-  let suppressClickUntil = 0;
+document.querySelectorAll('.mermaid[data-processed]').forEach((pre) => {
+  createZoomButton(pre);
+
+  // Opening is the button's job, so a click or drag in the article can select
+  // text. Once enlarged, a tap closes. touchend is required because a tap on
+  // the SVG often never becomes a click.
   let touchStart = null;
 
-  const activate = (event) => {
-    if (event.target.closest && event.target.closest('a')) return;
-    if (session && pre === session.pre && (phase === 'opening' || phase === 'open')) closeDiagram();
-    else if (phase === 'closed') openLightbox(pre);
-  };
+  const isOpen = () => session && pre === session.pre && (phase === 'opening' || phase === 'open');
 
   pre.addEventListener('touchstart', (event) => {
-    if (event.touches.length !== 1) {
+    if (!isOpen() || event.touches.length !== 1) {
       touchStart = null;
       return;
     }
@@ -239,26 +257,20 @@ document.querySelectorAll('.mermaid[data-processed]').forEach((pre) => {
   }, { passive: true });
 
   pre.addEventListener('touchend', (event) => {
-    if (!touchStart || event.changedTouches.length !== 1) return;
+    if (!isOpen() || !touchStart || event.changedTouches.length !== 1) return;
     const touch = event.changedTouches[0];
     const moved = Math.hypot(touch.clientX - touchStart.x, touch.clientY - touchStart.y);
     touchStart = null;
     if (moved > 10) return;
+    if (event.target.closest && event.target.closest('a')) return;
     event.preventDefault();
-    suppressClickUntil = Date.now() + 700;
-    activate(event);
+    closeDiagram();
   }, { passive: false });
 
   pre.addEventListener('click', (event) => {
-    if (Date.now() < suppressClickUntil) return;
-    activate(event);
-  });
-
-  pre.addEventListener('keydown', (event) => {
-    if (phase !== 'closed') return;
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    openLightbox(pre);
+    if (event.target.closest && event.target.closest('a, .mermaid-zoom-button')) return;
+    if (!isOpen()) return;
+    closeDiagram();
   });
 });
 

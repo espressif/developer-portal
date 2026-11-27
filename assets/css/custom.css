@@ -205,20 +205,58 @@ table th[align="right"], table td[align="right"] {
 
 /* Click-to-enlarge Mermaid diagrams. The open diagram is moved to <body>. */
 .mermaid[data-processed] {
-  /* pointer, not only zoom-in: iOS treats pointer as proof the element can be tapped */
+  position: relative;
+}
+
+.mermaid-zoom-button {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-end: 0.5rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.375rem;
+  background: rgb(var(--color-neutral-200));
+  color: rgb(var(--color-neutral-700));
   cursor: pointer;
-  touch-action: manipulation;
+  opacity: 0.92;
 }
 
+.mermaid-zoom-button:hover,
+.mermaid-zoom-button:focus-visible {
+  background: rgb(var(--color-primary-100));
+  opacity: 1;
+}
+
+.dark .mermaid-zoom-button {
+  background: rgb(var(--color-neutral-600));
+  color: rgb(var(--color-neutral-200));
+}
+
+.dark .mermaid-zoom-button:hover,
+.dark .mermaid-zoom-button:focus-visible {
+  background: rgb(var(--color-primary-600));
+}
+
+/* On a fine pointer the button waits for hover, like the code copy button,
+   so it does not cover the corner of the diagram. Touch screens show it always. */
 @media (hover: hover) and (pointer: fine) {
-  .mermaid[data-processed] {
-    cursor: zoom-in;
+  .mermaid-zoom-button {
+    opacity: 0;
+    pointer-events: none;
   }
-}
 
-.mermaid[data-processed]:focus-visible {
-  outline: 2px solid rgb(var(--color-primary-500));
-  outline-offset: 2px;
+  .mermaid[data-processed]:hover .mermaid-zoom-button,
+  .mermaid-zoom-button:focus-visible {
+    opacity: 0.92;
+    pointer-events: auto;
+  }
 }
 
 html.mermaid-lightbox-open {
@@ -235,7 +273,7 @@ html.mermaid-lightbox-open {
   margin: 0;
   overflow: hidden;
   background: transparent;
-  cursor: zoom-out;
+  cursor: pointer;
 }
 
 .mermaid.mermaid-lightbox:focus-visible {
@@ -262,8 +300,18 @@ html.mermaid-lightbox-open {
   max-height: none !important;
   border-radius: 0.375rem;
   background-color: #fff;
-  cursor: zoom-out;
   transform-origin: center center;
+}
+
+.mermaid.mermaid-lightbox,
+.mermaid.mermaid-lightbox * {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mermaid.mermaid-lightbox .mermaid-zoom-button {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
