@@ -14,9 +14,9 @@ tags:
 ---
 
 [Wokwi](https://wokwi.com)'s portfolio of simulated Espressif devices has grown with the addition of the ESP32-S31, and
-with it, comes the ability to run embedded Linux within the browser. We'll explore what RISC-V features on the ESP32-S31
-enable Linux, what it took to add it to Wokwi, how you can experiment with it today, and some of the pitfalls you might
-encounter.
+with it, comes the ability to run embedded Linux within the browser. This article explores what RISC-V features on the
+ESP32-S31 enable Linux, what it took to add it to Wokwi, how you can experiment with it today, and some of the pitfalls
+you might encounter.
 
 
 {{< figure
@@ -75,8 +75,9 @@ for their kernel development. For more details, check out the talk given by Gust
 ([PDF](https://hosted-files.sched.co/osselceu2026/d6/GustavoHNihei-elc-europe-2026.pdf)) at the Open Source Summit +
 Embedded Linux Conference Europe 2026.
 
-Gustavo details the development, framework and testing strategies that Espressif has developed in order to bring Linux to
-the ESP32-S31. We won't repeat the entire talk here, but we'd like to briefly touch upon the frameworks which were mentioned.
+Gustavo details the development, framework and testing strategies that Espressif has developed in order to bring Linux
+to the ESP32-S31. To avoid repeating the entire talk here, we'll only briefly touch upon the frameworks which were
+mentioned and what it means for developers.
 
 ### Build Frameworks
 
@@ -115,7 +116,7 @@ Currently Linux support is only available for the ESP32-S31, so you'll need to h
 worry if you can't get your hands on a physical board however, as Wokwi supports the ESP32-S31 as the
 ESP32-S31-Function-CoreBoard-1 and the [ESP-Mosaico](https://docs.wokwi.com/parts/board-esp-mosaico)!
 
-We've prepared a demo using an image built using the `meta-espressif` layer to run Linux inside the browser. You
+A demo for Wokwi is also available: it uses an image built using the `meta-espressif` layer to run Linux inside the browser. You
 can interact with it at home, too. Just head to [our online viewer](https://wokwi.com/experimental/viewer?diagram=https://raw.githubusercontent.com/wokwi/esp32-s31-linux-demo/main/diagram.json&firmware=https://raw.githubusercontent.com/wokwi/esp32-s31-linux-demo/main/s31_full_flash.bin)
 and the serial console should begin filling with boot information once the image (~16MB) is downloaded.
 
