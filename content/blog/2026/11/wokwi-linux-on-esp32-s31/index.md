@@ -27,15 +27,30 @@ you might encounter.
 
 ## Firmware Approaches
 
-Traditionally, firmware is executed directly on bare metal or within the framework of a real-time operating system (RTOS),
-but this poses several challenges:
-- Hardware revisions can cause breaking changes to firmware, even within the same family of microcontrollers
-- Vendor & knowledge lock-in could make migrating or updating firmware difficult
-- Lack of process isolation and privileged memory access, risking unauthorised code execution
+A developer needs to balance the requirements of the project against the benefits and drawbacks of running firmware on
+bare metal, within a framework of a real-time operating system (RTOS), or Linux. A broad comparison between RTOS and
+Linux is made below.
 
-Linux is a potential solution to these challenges: it can provide an abstraction layer to reduce board-specific code,
-its open-source nature removes the risk of vendor lock-in, and security patches alongside the memory management unit (MMU)
-requirement help provide a safe home for your code to run.
+| | RTOS | Linux |
+| :- | :- | :- |
+| **Response Time** | Near-instantaneous response time, with deterministic behaviour | Millisecond response time, dependant on scheduler |
+| **System Requirements** | Minimal - smaller architectures (8/16 bit) possible, lower RAM requirements | Increased - requires RISC-V or ARM with memory management unit (MMU) support, larger RAM requirements |
+| **Licensing** | Potential licensing fees and restrictions | Open source and readily available |
+| **Development** | Requires specialised knowledge of RTOS, risks vendor lock-in, vendor dependency for feature & security updates | Massive ecosystem of developers and software to pull from, community-led updates |
+| **Prototyping Speed** | Limited set of reusable libraries, requiring developers to build more from scratch | Access to advanced, feature-rich and well-tested libraries for connectivity, user interfaces, web servers and more |
+| **Security** | Smaller attack surface, lack of memory safety risks unauthorised code execution | Comprehensive and crowd-sourced security model backed by MMU - provides memory safety and process isolation |
+
+
+Linux is popular across the entire computing industry, meaning that any developer with Linux experience can begin to
+build applications to run on embedded devices. Benefiting from a familiar environment and debugging tools, a vast
+ecosystem of feature-rich software, and a comprehensive security model, developers are able to prototype with speed
+and confidence.
+
+In time-critical scenarios, such as in medical or safety equipment, an RTOS is a clear choice due to its real-time
+response and performance. However, in real-time scenarios where timing is less critical, Linux is capable of acting as
+an RTOS kernel with the [`PREEMPT_RT` configuration](https://realtime-linux.org/getting-started-with-preempt_rt-guide/),
+making it suitable for industrial automation, audio processing, data gathering, robotics and more.
+
 
 ## How RISC-V Helps
 
