@@ -176,7 +176,7 @@ steps:
 
 Improvements to Wokwi's simulation engine, `Sv32` support in the ESP32-S31, and Espressif's first steps to supporting
 embedded Linux now bring us closer to running Linux-flavoured firmware on our beloved microcontrollers. Initial Linux
-support is shaky but promising, and anyone with an internet browser (you!) can experiment with it thanks to Wokwi. An
+support is promising, and anyone with an internet browser can experiment with it thanks to Wokwi. An
 [online demo](https://wokwi.com/experimental/viewer?diagram=https://raw.githubusercontent.com/wokwi/esp32-s31-linux-demo/main/diagram.json&firmware=https://raw.githubusercontent.com/wokwi/esp32-s31-linux-demo/main/s31_full_flash.bin)
 and the [accompanying repository](https://github.com/wokwi/esp32-s31-linux-demo) showcase how it all works together. These
 provide a starting point for those wanting to get started today.
