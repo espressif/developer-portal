@@ -1,7 +1,7 @@
 ---
 title: "Zephyr Support Status"
 date: 2025-08-27
-lastmod: 2025-10-20
+showDate: false
 showAuthor: false
 authors:
   - "ricardo-tafas"
@@ -89,4 +89,3 @@ Espressif does not control the Zephyr Project and does not claim any ownership o
 Accordingly, elements such as release dates, planning, issue classification, relevance levels, major technical decisions, and the activities of the Technical Steering Committee (TSC) and the broader community, as well as much of the information found on the Zephyr Project's GitHub, are not under Espressif's control or supervision.
 
 Espressif remains fully committed to adhering the Zephyr Project's rules, regulations, and governance, just like any other regular contributor. For this reason, Zephyr RTOS is part of Espressif SDK offering, and it is a solution that can be used along with supported Espressif chips.
-
