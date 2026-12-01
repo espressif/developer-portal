@@ -21,13 +21,15 @@ More Events
 
 ## Featured Articles
 
-{{< article link="/blog/2026/10/esp32-post-quantum-cryptography/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/11/introducing-esp-zerocode-ai/" showSummary=true compactSummary=true >}}
 <br>
-{{< article link="/blog/2026/10/esp-rainmaker-matter-fabric/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/11/conversational-ai-esp32-agora/" showSummary=true compactSummary=true >}}
+<br>
+{{< article link="/blog/2026/11/own-your-iot-cloud-esp-rainmaker-neo/" showSummary=true compactSummary=true >}}
 
 ## Featured Community Articles
 
-{{< article link="/blog/2026/10/scintix-p4-esp32-p4-compute-module/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/11/preparing-video-for-esp32-displays/" showSummary=true compactSummary=true >}}
 
 <br>
 {{< button href="blog/" target="_self" >}}
