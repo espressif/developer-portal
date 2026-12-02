@@ -1,6 +1,6 @@
 ---
 title: "MiniHub turns a single chip into a local smart home hub"
-date: 2026-11-23
+date: 2026-12-07
 showAuthor: false
 showTableOfContents: true
 authors:
@@ -82,15 +82,15 @@ For production security, MiniHub can use hardware features such as Secure Boot, 
 Leveraging the MCU's peripheral interfaces and compute headroom, MiniHub supports expansion across several dimensions:
 
 - **External capability expansion**: Connect an ESP32-C2 wireless dongle or USB storage via interfaces such as USB 2.0 OTG to expand wireless connectivity combinations and storage capacity on demand.
-- **Product form-factor expansion**: Use GPIO, LCD, touch, audio, and camera interfaces to evolve from a headless gateway into a touchscreen hub, in-wall panel, smart speaker, voice assistant, or edge vision gateway.
+- **Product form-factor expansion**: Beyond background control, MiniHub can integrate display, voice, and vision capabilities to evolve from a headless gateway into diverse form factors for everyday interaction.
 - **AI-powered evolution**: Integrate an AI agent built on existing Points, rules, plugins, and open interfaces to query states, trigger controls, or invoke plugins to orchestrate tasks in natural language.
 
-The figure below illustrates the product form factors. Each illustration shows a simplified enclosure for the device type labeled above it.
+The figure below illustrates these product form factors. Each illustration shows a simplified enclosure for the device type labeled above it.
 
 {{< figure
     src="img/minihub-s31-product-forms.webp"
     alt="Six example MiniHub enclosures corresponding to the labeled device types"
-    caption="Example enclosures for the product form factors above"
+    caption="Product form factors expanded from a headless MiniHub gateway"
     >}}
 
 ## MiniHub × Mosaico
