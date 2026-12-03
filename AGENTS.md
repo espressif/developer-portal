@@ -10,6 +10,7 @@ Agents should follow the constraints in this file at all times.
 - **Static site generator**: [Hugo](https://gohugo.io/) extended+deploy edition
   - For the version number, see `README.md` > the Hugo badge
 - **Hugo theme**: [Blowfish](https://blowfish.page/)
+  - Blowfish overrides are documented in `layouts/theme-overrides.md`
   - For the version number, see `README.md` > the Blowfish badge
   - Loaded as a git submodule at `themes/blowfish/`
   - The submodule parameters are stored in `.gitmodules`

@@ -45,7 +45,7 @@ Reconcile upstream theme changes first, then re-apply site-specific deltas.
 | File | Why it exists |
 |------|----------------|
 | `shortcodes/article.html` | Keeps PR preview subpath link resolution while adopting upstream multilingual lookup (`site.LanguagePrefix`, `hugo.Sites`). |
-| `shortcodes/github.html` | Keeps portal GitHub card styling on upstream shortcode logic (`hugo.Data.repoColors`, fetch script). |
+| `shortcodes/github.html` | Keeps portal GitHub card styling on upstream shortcode logic (`hugo.Data.repoColors`, fetch script). Sends a User-Agent on the repository API request so GitHub does not reject it with 403. |
 | `shortcodes/recent-tagged.html` | Portal-only shortcode. |
 | `shortcodes/external-page.html` | Portal-only shortcode. |
 | `shortcodes/dynamic-block.html` | Portal-only shortcode. |
