@@ -1,11 +1,14 @@
 ---
 title: "ESP-BIST in Action: A Self-Testing HMI using ESP32-P4"
 date: 2026-08-22
+lastmod: 2026-12-04
 authors:
   - "filipe-cavalcanti"
 tags:
   - ESP32-P4
   - Safety
+  - ESP-BIST
+  - IEC-60730
   - Modbus
   - LVGL
   - HMI
