@@ -1,0 +1,11 @@
+{
+    "name": "Jose Diago",
+    "type": "community",
+    "image": "img/authors/jose-diago.webp",
+    "bio": "Works on Tinajón Pro, an ESP32 water pump controller for homes where both the water supply and the internet connection are intermittent.",
+    "social": [
+        {
+            "link": "https://tinajonpro.com/en/"
+        }
+    ]
+}
