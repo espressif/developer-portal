@@ -1,6 +1,6 @@
 ---
 title: "MiniHub turns a single chip into a local smart home hub"
-date: 2026-12-07
+date: 2026-12-08
 showAuthor: false
 showTableOfContents: true
 authors:
@@ -11,7 +11,9 @@ tags:
 summary: "MiniHub is a lightweight local smart home hub solution. By bringing together multi-protocol connectivity, device control, automation rules, networking, user interaction, and updates and maintenance, it lowers hardware requirements and development complexity."
 ---
 
-The hard part of building a smart home hub has never been connecting a single device—it is keeping everything running reliably and openly at home without relying on the cloud or a dedicated computer. [MiniHub](https://minihub.espressif.com/) answers that with a local hub that is compact and self-contained like firmware, so product teams can ship diverse hardware fast and homes stay responsive offline, yet open and extensible like a platform, so developers and users can keep adding new devices and capabilities.
+Connecting a single device is the easy part of building a smart home hub. The harder part is keeping devices from different vendors working together when their automations depend on a cloud service or a dedicated computer. If the internet connection drops or that computer shuts down, even something as simple as a motion sensor turning on a light can stop working.
+
+[MiniHub](https://minihub.espressif.com/) runs those automations locally on a single MCU, so the home stays responsive offline without a dedicated computer. By combining multi-protocol connectivity and on-chip processing, MiniHub gives product teams a simpler hardware design to build on. Its open plugin system lets developers integrate devices from different vendors and gives users a way to add support for new devices and features through community-shared plugins.
 
 ## Layered architecture
 
@@ -94,7 +96,7 @@ The figure below illustrates these product form factors. Each illustration shows
 
 ## MiniHub × Mosaico
 
-[ESP-Mosaico](https://mosaico.ai/en) will soon support connecting to MiniHub simply by entering a device code. Once the MiniHub app on ESP-Mosaico opens for public access, you will be able to quickly try out core features including adding devices, creating scenes, and configuring automations.
+[ESP-Mosaico](https://mosaico.ai/en) will soon let you install and run the MiniHub application directly through the [IDEA Center](https://mosaico.ai/en/software). Once the app opens for public access, you will be able to quickly try out core features right on ESP-Mosaico, including adding devices, creating scenes, and configuring automations.
 
 {{< figure
     src="img/minihub-pages.webp"
@@ -104,7 +106,7 @@ The figure below illustrates these product form factors. Each illustration shows
 
 ## Conclusion
 
-Combining multi-protocol connectivity, on-chip compute, hardware security, and rich peripherals, MiniHub consolidates hub capabilities that traditionally required multiple chips or an external host onto a single MCU. As a result, solution providers can rapidly build and evolve products on a more streamlined hardware architecture, developers can integrate devices from different vendors and flexibly build control networks through plugins, and users can install community-shared plugins online to expand devices and features on demand.
+With the Host handling protocols and the unified Point model while plugins and replaceable UIs carry product differentiation, MiniHub separates underlying hub infrastructure from product-specific features. Teams building custom gateways or interactive smart home devices can focus directly on their own business logic and user experience rather than assembling multi-protocol stacks and scheduling from scratch. To explore further or get started, visit the official website or the GitHub repository:
 
 - **MiniHub Official Website**: [https://minihub.espressif.com/](https://minihub.espressif.com/)
 - **GitHub Repository**: [https://github.com/espressif/esp-minihub](https://github.com/espressif/esp-minihub)
