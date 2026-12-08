@@ -16,7 +16,7 @@ Zephyr can use the [Espressif QEMU fork](https://github.com/espressif/qemu/) to 
 
 This tutorial installs Espressif QEMU, enables it in a Zephyr build, and walks through `samples/hello_world` on those four targets with both Simple Boot and MCUboot/sysbuild. The same flow works for other Zephyr samples and tests that only need the emulated core blocks (UART, flash, timers, crypto, and related peripherals). Along the way you will also attach GDB through `debugserver` and locate the Zephyr SDK toolchain.
 
-If you have used QEMU with ESP-IDF before (for example [Trying out ESP32-C3’s security features using QEMU]({{< ref "blog/trying-out-esp32-c3s-security-features-using-qemu/index.md" >}})), the emulator side will feel familiar. The Zephyr-side setup is new.
+If you have used QEMU with ESP-IDF before (for example [Trying out ESP32-C3’s security features using QEMU]({{< ref "blog/2024/04/trying-out-esp32-c3s-security-features-using-qemu/index.md" >}})), the emulator side will feel familiar. The Zephyr-side setup is new.
 
 ## What works on Espressif QEMU today
 
