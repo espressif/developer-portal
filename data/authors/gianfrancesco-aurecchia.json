@@ -1,0 +1,10 @@
+{
+    "name": "Gianfrancesco Aurecchia (GianfriAur)",
+    "type": "community",
+    "image": "img/authors/espressif.webp",
+    "bio": "",
+    "social": [
+        { "github": "https://github.com/GianfriAur" },
+        { "link": "https://php-baremetal.com" }
+    ]
+}
