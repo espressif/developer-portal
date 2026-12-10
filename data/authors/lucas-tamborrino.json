@@ -1,5 +1,8 @@
 {
     "name": "Lucas Tamborrino",
-    "bio": "",
-    "image": ""
+    "bio": "Embedded Software Engineer at Espressif",
+    "image": "img/authors/lucas-tamborrino.webp",
+    "social": [
+        { "github": "https://github.com/LucasTambor" }
+    ]
 }
