@@ -1,6 +1,6 @@
 ---
 title: "Hiding Complexity by Using C++ Components"
-date: "2026-12-10"
+date: "2026-12-28"
 showAuthor: false
 summary: "This article shows, how the complexity of accessing a satellite receiver from an ESP32 SoC can be hidden inside an ESP-IDF C++ component. First the experiment is described: an ESP32 SoC gets position fixes from an LC76G GNSS receiver and prints it on the log. Then it is shown, what goes on inside the components."
 authors:
@@ -13,7 +13,7 @@ tags:
 ---
 
 ## The Experiment
-In this experiment we want to use global satellite positioning data on our ESP32 device. 
+In this experiment we want to use global satellite positioning data on our ESP32 device.
 
 We do this by connecting an M5ATOM Lite IoT Development Kit with an LC76G GNSS receiver module. GNSS stands for Global Navigation Satellite System.
 
@@ -24,7 +24,7 @@ It is written to the log every 10 seconds.
 ### Hardware
 
 ![Hardware](./img/m5atom-with-lc76g.webp)
-For this example I have used an [M5ATOM Lite ESP32 IoT Development Kit](https://shop.m5stack.com/products/atom-lite-esp32-development-kit) and a [Waveshare LG76G GNSS receiver](https://www.waveshare.com/wiki/LC76G_GNSS_Module).
+For this example I have used an M5ATOM Lite ESP32 IoT Development Kit and a [Waveshare LG76G GNSS receiver](https://www.waveshare.com/wiki/LC76G_GNSS_Module).
 
 The GNSS receiver is connected to the ESP32 system through the Grove port:
 
@@ -38,9 +38,9 @@ The GNSS receiver is connected to the ESP32 system through the Grove port:
 It is not necessary to use an M5ATOM Lite for this experiment, you can use any ESP32 SoC with two free GPIO pins.
 
 ### Software
-We only need this C++ program (with less than 50 lines of code) 
+We only need this C++ program (with less than 50 lines of code)
 * to configure the LC76G GNSS receiver,
-* to sample the GNSS data every second and 
+* to sample the GNSS data every second and
 * to report the data on the log every 10 seconds.
 
 ```C++
@@ -100,9 +100,9 @@ To deploy this program to the ESP32 device we are using ESP-IDF, the Integrated 
 ### Output
 In the terminal we can see, what is going on in the program:
 
-* First `app_main` is called by the `main_task`, 
-* then, the program `Lc76gReceiver Test` starts and 
-* initializes class `Lc76gReceiver`: 
+* First `app_main` is called by the `main_task`,
+* then, the program `Lc76gReceiver Test` starts and
+* initializes class `Lc76gReceiver`:
 
 ```terminaloutput
 I (349) main_task: Calling app_main()
@@ -149,8 +149,8 @@ I (1849) Lc76gReceiver Test: -------------------- ----------------
 I (1849) Lc76gReceiver Test: Validity:            V
 I (1849) Lc76gReceiver Test: Date:                11.12.26
 I (1849) Lc76gReceiver Test: Time:                16:13:57
-I (1849) Lc76gReceiver Test: LatitudeDegMinSec:   
-I (1859) Lc76gReceiver Test: LongitudeDegMinSec:  
+I (1849) Lc76gReceiver Test: LatitudeDegMinSec:
+I (1859) Lc76gReceiver Test: LongitudeDegMinSec:
 I (1859) Lc76gReceiver Test: Altitude:            0
 I (1869) Lc76gReceiver Test: Speed:               0
 I (1869) Lc76gReceiver Test: DirectionOfMovement: 0
@@ -158,8 +158,8 @@ I (11879) Lc76gReceiver Test: -------------------- ----------------
 I (11879) Lc76gReceiver Test: Validity:            V
 I (11879) Lc76gReceiver Test: Date:                11.12.26
 I (11879) Lc76gReceiver Test: Time:                16:14:07
-I (11889) Lc76gReceiver Test: LatitudeDegMinSec:   
-I (11889) Lc76gReceiver Test: LongitudeDegMinSec:  
+I (11889) Lc76gReceiver Test: LatitudeDegMinSec:
+I (11889) Lc76gReceiver Test: LongitudeDegMinSec:
 I (11889) Lc76gReceiver Test: Altitude:            0
 I (11899) Lc76gReceiver Test: Speed:               0
 I (11899) Lc76gReceiver Test: DirectionOfMovement: 0
@@ -167,15 +167,15 @@ I (21909) Lc76gReceiver Test: -------------------- ----------------
 I (21909) Lc76gReceiver Test: Validity:            V
 I (21909) Lc76gReceiver Test: Date:                11.12.26
 I (21909) Lc76gReceiver Test: Time:                16:14:17
-I (21919) Lc76gReceiver Test: LatitudeDegMinSec:   
-I (21919) Lc76gReceiver Test: LongitudeDegMinSec:  
+I (21919) Lc76gReceiver Test: LatitudeDegMinSec:
+I (21919) Lc76gReceiver Test: LongitudeDegMinSec:
 I (21919) Lc76gReceiver Test: Altitude:            0
 I (21929) Lc76gReceiver Test: Speed:               0
 I (21929) Lc76gReceiver Test: DirectionOfMovement: 0
 ```
 Until this time (about 22 seconds after boot) no positioning data is available from the GNSS receiver, only date and time are received.
 
-But now, about 32 seconds after boot, Validity has changed to `A` and GNSS positioning data is available: 
+But now, about 32 seconds after boot, Validity has changed to `A` and GNSS positioning data is available:
 ```terminaloutput
 I (31939) Lc76gReceiver Test: -------------------- ----------------
 I (31939) Lc76gReceiver Test: Validity:            A
@@ -339,13 +339,13 @@ void Lc76gReceiver::initialize() {
     initialized_ = true;
 }
 ```
-First, a structure called `uartConfig_` is populated. 
+First, a structure called `uartConfig_` is populated.
 The structure has changed with ESP-IDF version 6, so it is populated differently for version 5 and version 6.
 
 Then, an instance of class `GenericUart` is created and finally eight commands are sent to the LC76G device through this `GenericUart` instance. They do a hot start, configure, which NMEA sentences have to be reported and set the GNSS data refresh rate.
 
 ### How the GNSS Data gets refreshed in Lc76gReceiver
-In our program we have accessed the GNSS data from the LC76G module with getter methods of class `Lc76gReceiver`, like e.g.`getLongitudeDegMinSec()`. 
+In our program we have accessed the GNSS data from the LC76G module with getter methods of class `Lc76gReceiver`, like e.g.`getLongitudeDegMinSec()`.
 
 To find out, how those GNSS data values are refreshed in `Lc76gReceiver`, we look at the constructor of the `GenericUart` instance in method `Lc76gReceiver::initialize()`:
 ```C++
@@ -557,19 +557,19 @@ We already know, that the communication of our program with the LC76G GNSS recei
 
 So let us look into class `GenericUart`, which is defined in component `generic_uart`.
 
-We already have got some hints, how `GenericUart` is working, in the terminal output of our program: 
+We already have got some hints, how `GenericUart` is working, in the terminal output of our program:
 ```terminaloutput
 I (869) gnssUart: constructor with readCb, internal rx_task_for_pattern_detection and pattern detection
 I (879) uart: queue free spaces: 20
 I (879) gnssUart: Starting RX task for pattern detection ...
 ```
-In the log message at 869 ms, the class `GenericUart` tells us, that it uses the constructor with readCb, internal rx_task_for_pattern_detection and pattern detection. 
+In the log message at 869 ms, the class `GenericUart` tells us, that it uses the constructor with readCb, internal rx_task_for_pattern_detection and pattern detection.
 
 And at 879 ms we get the info "uart: queue free spaces: 20". This means, that the internal uart functionality of our ESP32 SoC has created an event queue with 20 slots.
 
 Also at 879 ms class `GenericUart` tells us, that it is starting an RX task for pattern detection.
 
-In the description of `Lc76gReceiver` we have already talked about the readCb callback function `gnssDataCb` of `GenericUart` and about the pattern `\n`, that is used to detect line ends. 
+In the description of `Lc76gReceiver` we have already talked about the readCb callback function `gnssDataCb` of `GenericUart` and about the pattern `\n`, that is used to detect line ends.
 
 ### The constructor used
 Let us now open up the class `GenericUart` and look into the constructor, that is used in class `Lc76gReceiver`:
@@ -807,7 +807,7 @@ This solution is not perfect!
 
 I can think of many issues, that could be improved.
 
-But what is clear already now, is the answer to these questions: 
+But what is clear already now, is the answer to these questions:
 * Is it a problem of the program itself?
 * Is ist a problem of class `Lc76gReceiver`?
 * Is it a problem of class `GenericUart`?
