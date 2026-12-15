@@ -127,6 +127,13 @@ At the top is a bar containing the title **WEATHER & OUTFIT ADVISOR** and the ci
 - An **Alert** section with rain, snow, or ice advice—or *No rain now*
 - A **UV** section with the current index and corresponding advice
 
+{{< figure
+    default=true
+    src="img/weather-advisor-overcast.webp"
+    alt="ESP32-S31-Korvo-1 weather advisor displaying overcast conditions in Brno, a temperature of 5.4 degrees Celsius, a warm-coat recommendation, no-rain alert, and UV index"
+    caption="The weather advisor showing an overcast day in Brno."
+    >}}
+
 I wanted the screen to be more engaging than a static list of values, so the background changes with the conditions. A clear sky shows the sun during the day and the moon and stars at night. Clouds, fog, rain, and snow have their own animations. Rain falls as moving streaks, snowflakes drift across the display, and thunderstorms occasionally produce a lightning flash.
 
 The animations continue behind the information without making the text difficult to read. The screen also draws progressively in horizontal bands instead of appearing all at once.
@@ -168,6 +175,13 @@ I also created a separate screen test that displays a thunderstorm, the busiest 
 - If the test works but the weather advisor does not, the likely cause is Wi-Fi or the weather service.
 
 ## A morning with the weather advisor
+
+{{< figure
+    default=true
+    src="img/weather-advisor-demo.webp"
+    alt="Front view of the completed ESP32-S31-Korvo-1 weather and outfit advisor with its color display running"
+    caption="The completed weather and outfit advisor running on the ESP32-S31-Korvo-1."
+    >}}
 
 Imagine walking past the device before leaving home.
 
