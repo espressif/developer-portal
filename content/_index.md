@@ -21,9 +21,9 @@ More Events
 
 ## Featured Articles
 
-{{< article link="/blog/2026/11/introducing-esp-zerocode-ai/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/12/linux-on-esp32-s31/" showSummary=true compactSummary=true >}}
 <br>
-{{< article link="/blog/2026/11/conversational-ai-esp32-agora/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/11/introducing-esp-zerocode-ai/" showSummary=true compactSummary=true >}}
 <br>
 {{< article link="/blog/2026/11/own-your-iot-cloud-esp-rainmaker-neo/" showSummary=true compactSummary=true >}}
 
