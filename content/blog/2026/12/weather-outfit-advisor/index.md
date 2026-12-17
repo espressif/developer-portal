@@ -1,6 +1,6 @@
 ---
 title: "A little screen by the door that tells you what to wear using Rust and ESP32-S31-Korvo-1"
-date: 2026-12-15
+date: 2026-12-17
 summary: "A first-person account of turning an ESP32-S31-Korvo-1 into a weather and outfit advisor. The device retrieves current conditions for Brno, translates them into practical clothing, rain, and UV recommendations, and presents the result on an animated display."
 authors:
   - "parsa-abbasi"
