@@ -1,5 +1,5 @@
 ---
-title: "A little screen by the door that tells you what to wear"
+title: "A little screen by the door that tells you what to wear using Rust and ESP32-S31-Korvo-1"
 date: 2026-12-15
 summary: "A first-person account of turning an ESP32-S31-Korvo-1 into a weather and outfit advisor. The device retrieves current conditions for Brno, translates them into practical clothing, rain, and UV recommendations, and presents the result on an animated display."
 authors:
@@ -129,9 +129,9 @@ At the top is a bar containing the title **WEATHER & OUTFIT ADVISOR** and the ci
 
 {{< figure
     default=true
-    src="img/weather-advisor-overcast.webp"
-    alt="ESP32-S31-Korvo-1 weather advisor displaying overcast conditions in Brno, a temperature of 5.4 degrees Celsius, a warm-coat recommendation, no-rain alert, and UV index"
-    caption="The weather advisor showing an overcast day in Brno."
+    src="img/weather-advisor-rain.webp"
+    alt="ESP32-S31-Korvo-1 weather advisor displaying light rain in Brno, a temperature of 3.9 degrees Celsius, a warm-coat recommendation, and an umbrella alert"
+    caption="The weather advisor showing light rain and recommending a warm coat and umbrella."
     >}}
 
 I wanted the screen to be more engaging than a static list of values, so the background changes with the conditions. A clear sky shows the sun during the day and the moon and stars at night. Clouds, fog, rain, and snow have their own animations. Rain falls as moving streaks, snowflakes drift across the display, and thunderstorms occasionally produce a lightning flash.
@@ -178,9 +178,9 @@ I also created a separate screen test that displays a thunderstorm, the busiest 
 
 {{< figure
     default=true
-    src="img/weather-advisor-demo.webp"
-    alt="Front view of the completed ESP32-S31-Korvo-1 weather and outfit advisor with its color display running"
-    caption="The completed weather and outfit advisor running on the ESP32-S31-Korvo-1."
+    src="img/weather-advisor-snow.webp"
+    alt="ESP32-S31-Korvo-1 weather advisor displaying light snow in Brno, a temperature of 0.1 degrees Celsius, and a waterproof-shoes alert"
+    caption="The weather advisor showing light snow and recommending a warm coat and waterproof shoes."
     >}}
 
 Imagine walking past the device before leaving home.
