@@ -1,6 +1,10 @@
 ---
 title: "Portable BLE by Design: The Bluetooth Rewrite in Arduino ESP32 v4.0"
 date: 2026-10-20
+lastmod: 2026-12-08
+series:
+  - "Bluetooth in Arduino ESP32 v4.0"
+series_order: 1
 tags:
   - Arduino
   - BLE
@@ -10,18 +14,14 @@ showAuthor: false
 featureAsset: "img/featured/featured-arduino.webp"
 authors:
   - "lucas-vaz"
-summary: "The Arduino core v4.0 overhauls its Bluetooth libraries with modernized, safer codebases: the BLE library gains a unified API across NimBLE and Bluedroid with Bluetooth 5 enabled by default, while BluetoothSerial adds multi-peer support. Here is what changed and how to migrate from v3.3.12 to v4.0.0-RC1."
+summary: "Arduino ESP32 v4.0 overhauls its Bluetooth libraries: BLE unifies NimBLE and Bluedroid behind one API with Bluetooth 5 enabled by default, BLEAudio adds LE Audio and Auracast, and BluetoothSerial gains multi-peer support. Here is what changed and how to migrate from v3.3.12 to v4.0.0."
 ---
 
 If you have maintained Arduino BLE code across different ESP32 chips, you have likely run into the host-stack divide: juggling `#ifdef` blocks for connection callbacks, managing incompatible security methods, or troubleshooting descriptors that behave differently across targets.
 
-In Arduino Core for ESP32 v4.0, we rebuilt the `BLE` library to eliminate these differences, providing a single stack-independent API across both NimBLE and Bluedroid with Bluetooth 5 enabled by default on supported silicon. We also overhauled `BluetoothSerial` to support multiple concurrent peers and structured discovery. Under the hood, the internal codebase for both libraries was modernized to be more efficient, flexible, and safer against memory bugs, while making the core significantly easier to maintain.
+In Arduino Core for ESP32 v4.0, we rebuilt the `BLE` library to eliminate these differences, providing a single stack-independent API across both NimBLE and Bluedroid with Bluetooth 5 enabled by default on supported silicon. We also added isochronous channels (`BLEIso`) and a companion `BLEAudio` library for Bluetooth LE Audio and Auracast, and overhauled `BluetoothSerial` to support multiple concurrent peers and structured discovery. Under the hood, the codebase for these libraries was modernized to be leaner, safer against memory and lifetime bugs, and easier to maintain across targets.
 
-Because both libraries introduce breaking changes compared to v3.x, existing sketches will need adjustments. This article walks through why the refactor was necessary, what changes in your code, and how to migrate to v4.0.0-RC1.
-
-{{< alert icon="triangle-exclamation" cardColor="#fff3cd" iconColor="#856404" >}}
-The new libraries are available in [Arduino core v4.0.0-RC1](https://github.com/espressif/arduino-esp32/releases/tag/4.0.0-RC1). In the Arduino IDE, add `https://espressif.github.io/arduino-esp32/package_esp32_dev_index.json` to the Boards Manager URLs, then install v4.0.0-RC1. Please test your projects and [report problems on GitHub](https://github.com/espressif/arduino-esp32/issues).
-{{< /alert >}}
+Because `BLE` and `BluetoothSerial` introduce breaking changes compared to v3.x, existing sketches need adjustments. This article walks through why the refactor was necessary, what changes in your code, and how to migrate to v4.0.0.
 
 Updated features in v4.0:
 
@@ -37,7 +37,8 @@ New features in v4.0:
 - [`BLEStream` for serial-like data transfer over BLE](#blestream-for-serial-like-data-transfer-over-ble)
 - [L2CAP connection-oriented channels](#l2cap-connection-oriented-channels)
 - [Integrated HID device setup](#integrated-hid-device-setup)
-- LE Audio (Work in Progress)
+- [Isochronous channels with `BLEIso`](#isochronous-channels-with-bleiso)
+- [LE Audio and Auracast with `BLEAudio`](#le-audio-and-auracast-with-bleaudio)
 
 ## One public API for NimBLE and Bluedroid
 
@@ -63,18 +64,20 @@ class MyServerCallbacks : public BLEServerCallbacks {
 
 This division ran deeper than callbacks. Because each backend had separate code paths, bug fixes, connection lifecycles, and event ordering often diverged between chips.
 
-Public headers in v4.0 no longer expose underlying stack types. Connection callbacks receive a unified `BLEConnInfo` object containing the peer address, connection handle, MTU, security status, connection parameters, and PHY regardless of the active backend:
+Public headers in v4.0 no longer expose underlying stack types. Connection callbacks receive a borrowed reference to the handle alongside a unified `BLEConnInfo` object containing the peer address, connection handle, MTU, security status, connection parameters, and PHY regardless of the active backend:
 
-```cpp {title="v4.0.0-RC1"}
-server.onConnect([](BLEServer server, const BLEConnInfo &conn) {
+```cpp {title="v4.0.0"}
+server.onConnect([](BLEServer &server, const BLEConnInfo &conn) {
   Serial.printf("Connected: %s\n", conn.getAddress().toString().c_str());
 });
 
-server.onDisconnect([](BLEServer server, const BLEConnInfo &conn, uint8_t reason) {
+server.onDisconnect([](BLEServer &server, const BLEConnInfo &conn, uint8_t reason) {
   Serial.printf("Disconnected: %s, reason 0x%02X\n",
                 conn.getAddress().toString().c_str(), reason);
 });
 ```
+
+Callback handle parameters (like `BLEServer &`, `BLEClient &`, etc.) are passed as mutable references so handlers such as `onRead` can call `chr.setValue()` directly without copying. If you need to keep a handle past the callback, store it by value instead of saving a pointer or reference to the callback parameter.
 
 To achieve this consistency, v4.0 introduces a shared core layer between the public API and the backend drivers. Only the driver required for your target chip is compiled into the build:
 
@@ -90,7 +93,7 @@ flowchart LR
 
 Every major component follows this structure. For example, the GATT server provides a public `BLEServer` handle, shared business logic in `BLEServerImpl`, and backend-specific code in `.nimble.cpp` and `.bluedroid.cpp`. Both adapters enforce identical state machines and event ordering.
 
-When a feature is not supported by a particular chip or stack, the API remains declared so your code still compiles. The call either returns `BTStatus::NotSupported` or yields an empty handle, allowing your sketch to check capabilities at runtime rather than relying on compile-time flags.
+When a feature is not supported by a particular chip or stack, the API remains declared so your code still compiles. The call either returns `BTStatus::NotSupported` or yields an empty handle, so your sketch can check capabilities at runtime without `#ifdef` guards.
 
 ## Consistent security models and notification setup
 
@@ -119,7 +122,7 @@ If you omitted the NimBLE property flags, a characteristic verified as secure on
 
 The new API cleanly separates properties and permissions across both backends: properties define what operations are supported, and permissions define who is allowed to perform them:
 
-```cpp {title="v4.0.0-RC1"}
+```cpp {title="v4.0.0"}
 BLECharacteristic chr = svc.createCharacteristic(
   CHR_UUID,
   BLEProperty::Read | BLEProperty::Write,
@@ -156,7 +159,7 @@ If you omitted that line, notifications failed silently. NimBLE, by contrast, ge
 
 Starting in v4.0, declaring `BLEProperty::Notify` or `BLEProperty::Indicate` automatically creates the required CCCD on both backends:
 
-```cpp {title="v4.0.0-RC1"}
+```cpp {title="v4.0.0"}
 BLECharacteristic chr = svc.createCharacteristic(
   CHR_UUID,
   BLEProperty::Read | BLEProperty::Notify,
@@ -165,6 +168,17 @@ BLECharacteristic chr = svc.createCharacteristic(
 ```
 
 Other legacy descriptor helper classes have also been replaced by direct methods. For instance, `chr.setDescription("Temperature")` eliminates the need to create a `BLE2901` descriptor manually.
+
+On the GATT client side, `BLERemoteCharacteristic::subscribe()` uses a typed `BLESubscription` bitmask (`Notify`, `Indicate`, or `Notify | Indicate`), and the callback reports which PDU arrived:
+
+```cpp {title="v4.0.0"}
+remoteChr.subscribe(
+  BLESubscription::Notify,
+  [](BLERemoteCharacteristic &chr, const uint8_t *data, size_t len, BLESubscription kind) {
+    Serial.printf("Received %u bytes\n", (unsigned)len);
+  }
+);
+```
 
 ## Resource management with handles instead of raw pointers
 
@@ -195,7 +209,7 @@ Ownership rules were ambiguous. Sketches had to allocate objects with `new` with
 
 With v4.0, the static `BLEDevice` class is replaced by a global `BLE` instance, and factory methods return lightweight, copyable handles backed by reference-counted implementations:
 
-```cpp {title="v4.0.0-RC1"}
+```cpp {title="v4.0.0"}
 #include <BLE.h>
 
 BLE.begin("MyServer");
@@ -218,7 +232,7 @@ Because handles manage their underlying resources automatically, you can safely 
 
 Service registration is also consolidated. Instead of calling `start()` on every individual service, calling `server.start()` registers the complete GATT table in one pass once all services and characteristics are configured.
 
-Stack teardown is predictable as well. Calling `BLE.end()` shuts down the host stack cleanly even if your sketch still holds active handles (which will subsequently return `BTStatus::InvalidState`). If you need to reclaim memory, `BLE.end(true)` releases controller memory as well, after which BLE remains disabled until the SoC is restarted.
+Stack teardown is predictable as well. Calling `BLE.end()` shuts down the host stack cleanly even if your sketch still holds active handles, which become detached shells whose operations return `BTStatus::InvalidState`. Calling `BLE.end()` from inside a stack callback is also supported: it claims shutdown immediately and defers teardown to a worker task. If you need to reclaim memory permanently, `BLE.end(true)` releases controller memory too, after which BLE stays disabled until the SoC restarts.
 
 ### Independent client instances
 
@@ -233,7 +247,7 @@ While you could call `BLEDevice::createClient()` multiple times, only the most r
 
 Each `BLE.createClient()` call now yields a fully independent client with its own connection lifecycle, state machine, and callbacks. Managing multiple concurrent client connections is now straightforward:
 
-```cpp {title="v4.0.0-RC1"}
+```cpp {title="v4.0.0"}
 BLEScan::Results results = BLE.getScan().startBlocking(5000);
 std::vector<BLEClient> clients;
 
@@ -249,7 +263,7 @@ for (const BLEAdvertisedDevice &dev : results) {
 }
 ```
 
-For non-blocking workflows, `client.connectAsync()` initiates connection in the background, and `client.cancelConnect()` aborts an in-progress attempt. On the peripheral side, `chr.notify()` broadcasts to all subscribed peers, while `chr.notify(conn.getHandle())` targets a specific connection.
+For non-blocking workflows, `client.connectAsync()` initiates connection in the background, and `client.cancelConnect()` aborts an in-progress attempt. On the peripheral side, `chr.notify()` and `chr.indicate()` broadcast to all subscribed peers (`indicate()` queues up to eight pending confirmations per client without blocking), while `chr.notify(conn.getHandle())` and `chr.indicate(conn.getHandle())` target a single connection.
 
 ## Structured error reporting with `BTStatus`
 
@@ -257,7 +271,7 @@ Most v3.x functions returned either `void` or a simple `bool`, leaving the calle
 
 Operations that can fail now return a `BTStatus` code. You can evaluate it directly in boolean expressions, convert it to a descriptive string, or inspect specific failure modes:
 
-```cpp {title="v4.0.0-RC1"}
+```cpp {title="v4.0.0"}
 BTStatus status = BLE.begin("MyDevice");
 if (!status) {
   Serial.printf("BLE init failed: %s\n", status.toString());
@@ -270,7 +284,7 @@ if (status == BTStatus::Timeout) {
 }
 ```
 
-Common status codes include `Timeout`, `NotConnected`, `AuthFailed`, `PermissionDenied`, `NotSupported`, and `InvalidState`. In addition, core types like `BTStatus` and `BTAddress` (which replaces `BLEAddress`) are now shared across both BLE and Bluetooth Classic.
+Common status codes include `Timeout`, `NotConnected`, `AuthFailed`, `PermissionDenied`, `NotSupported`, `Busy`, and `InvalidState`. Core types like `BTStatus` and `BTAddress` (which replaces `BLEAddress`) are shared across BLE, LE Audio, and Bluetooth Classic.
 
 ## Bluetooth 5 enabled by default with a standard API
 
@@ -291,9 +305,9 @@ advert.setAdvertisingParams(0, &params);
 
 This approach also created practical hurdles: the v3.x examples assumed Bluedroid on a Bluetooth 5 SoC, whereas stock Arduino builds configured newer Bluetooth 5 chips with NimBLE and the original ESP32 (a Bluetooth 4.2 device) with Bluedroid.
 
-The v4.0 core enables Bluetooth 5 out of the box in precompiled binaries for all supported chips. Features like extended advertising, periodic advertising, periodic sync, PHY selection (2M and Coded PHY), and Data Length Extension (DLE) are part of the standard `BLEAdvertising` API:
+The v4.0 core enables Bluetooth 5 out of the box in precompiled binaries for all supported chips. Extended advertising, periodic advertising, periodic sync (`createPeriodicSync()` and `cancelPeriodicSyncCreate()`), Periodic Advertising Sync Transfer receive (`receivePeriodicSync()` on controllers with PAST support), PHY selection (2M and Coded PHY), and Data Length Extension (DLE) are all part of the standard `BLEAdvertising` and `BLEScan` APIs:
 
-```cpp {title="v4.0.0-RC1"}
+```cpp {title="v4.0.0"}
 BLEAdvertising adv = BLE.getAdvertising();
 adv.setExtType(ADV_INSTANCE, BLEAdvType::ConnectableScannable);
 adv.setExtPhy(ADV_INSTANCE, BLEPhy::PHY_1M, BLEPhy::PHY_2M);
@@ -315,9 +329,9 @@ Extended advertising allows payload sizes up to 1650 bytes, far exceeding the 31
 
 `BluetoothSerial` handles Bluetooth Classic (SPP) communication. In standard precompiled builds, it runs on the original ESP32 with Bluedroid. (Like other features requiring non-default `sdkconfig` options, it can also be enabled on other classic-capable SoCs such as the ESP32-S31 when recompiling the static libraries or running Arduino as an ESP-IDF component.)
 
-Earlier versions supported only one connection at a time. The v4.0 library adds multi-peer acceptor support, allowing multiple devices to connect concurrently. Event callbacks like `onConnect()`, `onDisconnect()`, and `onPeerData()` pass the peer's `BTAddress`, and `writeTo()` lets you transmit to a specific device rather than broadcasting to all connected peers.
+Earlier versions supported only one connection at a time. The v4.0 library adds multi-peer acceptor support so multiple devices can connect concurrently. Event callbacks like `onConnect()`, `onDisconnect()`, and `onPeerData()` pass the peer's `BTAddress`, while `write()` broadcasts to all connected peers and `writeTo()` sends to a single address.
 
-Device discovery and bonding have also been overhauled: `discover()` now returns a `std::vector` of scan results containing the address, name, device class, and RSSI, while `getBondedDevices()`, `deleteBond()`, and `deleteAllBonds()` provide full bond management. In addition, Secure Simple Pairing (SSP) confirmation is simplified: `onConfirmRequest()` now returns a boolean directly (`true` to accept, `false` to reject) instead of requiring a separate call to `SerialBT.confirmReply()`.
+Device discovery and bonding have also been overhauled: `discover()` returns a `std::vector` of scan results containing the address, name, device class, and RSSI, while `getBondedDevices()`, `deleteBond()`, and `deleteAllBonds()` provide bond management. Secure Simple Pairing (SSP) confirmation is simpler too: `onConfirmRequest()` returns a boolean directly (`true` to accept, `false` to reject) instead of requiring a separate call to `SerialBT.confirmReply()`.
 
 ### `BLEStream` for serial-like data transfer over BLE
 
@@ -347,13 +361,15 @@ void loop() {
 }
 ```
 
-`BLEStream` also supports multiple simultaneous peer connections. Calling `write()` broadcasts data to all connected clients, while `writeTo()` directs bytes to a specific peer:
+`BLEStream` also supports multiple simultaneous peer connections, reported through `isConnected()` and `peerCount()`. Calling `write()` broadcasts data to all connected clients, while `writeTo()` directs bytes to a specific peer:
 
 ```cpp
 bleSerial.onPeerData([](const BLEConnInfo &peer, const uint8_t *data, size_t len) {
   bleSerial.writeTo(peer, data, len);
 });
 ```
+
+Calling `bleSerial.end()` in server mode removes only the NUS service and stops legacy advertising, leaving the BLE stack and any unrelated GATT services running.
 
 ### L2CAP connection-oriented channels
 
@@ -363,7 +379,7 @@ On Bluedroid, L2CAP CoC is managed internally by the host stack and is not expos
 
 ### Integrated HID device setup
 
-Human Interface Device (HID) setup is now integrated directly with the GATT server. `BLEHIDDevice` takes a `BLEServer` handle, ensuring all required HID services and descriptors register in a single step during `server.start()`:
+Human Interface Device (HID) setup is now integrated directly with the GATT server. `BLEHIDDevice` takes a `BLEServer` handle and stages its services and descriptors onto that server, so `server.start()` registers them in one pass:
 
 ```cpp
 BLEHIDDevice hid(server);
@@ -375,33 +391,58 @@ server.start();
 BLE.getAdvertising().setAppearance(BLE_APPEARANCE_HID_KEYBOARD);
 ```
 
-The library automatically manages the required HID service UUIDs, attaches the mandatory Battery Service, and registers the External Report Reference descriptor.
+The library automatically manages the required HID service UUIDs, attaches the mandatory Battery Service, and registers the External Report Reference descriptor. Over BLE (HOGP), `input.setValue()` and `input.notify()` take only the report payload bytes because GATT carries the Report ID in the Report Reference descriptor (`0x2908`). Named `BLE_APPEARANCE_*` constants for HID, audio, sensor, and generic devices are included automatically from `advertising/BLEAppearance.h`.
 
-## Upcoming: LE Audio and Auracast
+### Isochronous channels with `BLEIso`
 
-Support for Bluetooth LE Audio is actively in development for compatible Espressif SoCs. This will bring Broadcast Audio (Auracast) and Connected Isochronous Streams (CIS/BIS) directly into the Arduino environment. We will publish a dedicated guide and API walkthrough once the preview builds are ready for testing.
+Isochronous channels (`ISO`) provide time-bounded, sequence-numbered packet delivery over BLE. In v4.0.0, `<BLE.h>` exposes raw isochronous transport through `BLE.getIsoController()` on Espressif's Bluetooth 5.4 SoCs (ESP32-S31 in precompiled v4.0.0 builds, with ESP32-H4 on the way), without requiring an audio profile on top:
+
+```cpp
+BLEIso iso = BLE.getIsoController();
+iso.begin();
+
+BLEIso::CisParams qos;  // defaults: 10 ms interval, 120-octet SDUs, 2M PHY
+BLEIso::Channel ch = iso.connectCis(client.getHandle(), qos);
+ch.onConnected([](BLEIso::Channel &c) {
+  Serial.println("CIS ready");
+});
+```
+
+`BLEIso` covers point-to-point Connected Isochronous Streams (`connectCis()` and `listenCis()`, optionally bidirectional via `returnSduSize`) as well as connectionless Broadcast Isochronous Groups (`createBig()` and `syncBig()`). Payloads are transparent byte buffers, which fits custom low-latency telemetry, synchronized sensor capture, or proprietary codecs.
+
+## LE Audio and Auracast with `BLEAudio`
+
+When you want standard Bluetooth LE Audio that interoperates with phones, PCs, earbuds, and Auracast receivers, v4.0.0 ships the companion `BLEAudio` library (`<BLEAudio.h>`). Accessed via `BLE.getAudioController()`, it implements the Bluetooth SIG Generic Audio Framework across NimBLE and Bluedroid:
+
+- Unicast audio (`BLEAudioUnicastServer` and `BLEAudioUnicastClient`) and connectionless Auracast broadcasts (`BLEAudioBroadcastSource`, `BLEAudioBroadcastSink` with BASS Scan Delegator, and `BLEAudioBroadcastAssistant`).
+- Common Audio Profile (`CAP`) and Coordinated Set Identification (`CSIP`) roles, including unicast-to-broadcast handover.
+- Volume (`VCP`), microphone (`MICP`), media (`MCP`), call (`CCP`), hearing access (`HAS`), telephony (`TMAP`), and gaming (`GMAP`) profiles.
+- LC3 encoding and decoding (`BLEAudioRecorder` and `BLEAudioPlayer`) piped directly to I2S codecs or software PCM callbacks (including native USB Audio).
+
+Read [Part 2: LE Audio and Auracast in Arduino ESP32 v4.0](/blog/2026/12/arduino-ble-audio/) for the full architecture, role lifecycle, and working Unicast, Auracast, and USB Audio examples.
 
 ## Migrate and test your sketches
 
-Detailed migration guides with comprehensive before-and-after code samples are available in the repository:
+Detailed migration guides with before-and-after code samples are available in the repository:
 
 - [BLE Migration Guide](https://github.com/espressif/arduino-esp32/blob/release/v4.0.x/libraries/BLE/MIGRATION.md)
 - [BluetoothSerial Migration Guide](https://github.com/espressif/arduino-esp32/blob/release/v4.0.x/libraries/BluetoothSerial/MIGRATION.md)
 
-After updating to v4.0.0-RC1, you can explore the updated example sketches under **File > Examples > BLE** and **File > Examples > BluetoothSerial**. Please test your migrated projects on target hardware and [report any issues on GitHub](https://github.com/espressif/arduino-esp32/issues).
+After updating to v4.0.0, you can explore the example sketches under **File > Examples > BLE**, **File > Examples > BLEAudio**, and **File > Examples > BluetoothSerial**. Please test your migrated projects on target hardware and [report any issues on GitHub](https://github.com/espressif/arduino-esp32/issues).
 
 ### Quick reference for porting a v3.x BLE sketch
 
-| v3.3.12 | v4.0.0-RC1 |
+| v3.3.12 | v4.0.0 |
 |---|---|
 | `#include <BLEDevice.h>`, `BLEDevice::init()` | `#include <BLE.h>`, `BLE.begin()` |
 | `BLEDevice::deinit()` | `BLE.end()` |
 | Raw pointers (`BLEServer *`, `BLECharacteristic *`) | Handles (`BLEServer`, `BLECharacteristic`) |
 | `pService->start()` for each individual service | `server.start()` once after all services are added |
 | `BLEDevice::startAdvertising()` | `BLE.getAdvertising()`, then `adv.start()` |
-| `onConnect()` with stack-specific structs | `server.onConnect()` with `const BLEConnInfo &` |
+| `onConnect()` with stack-specific structs | `server.onConnect()` with `BLEServer &` and `const BLEConnInfo &` |
 | `PROPERTY_READ_AUTHEN` plus `setAccessPermissions()` | `BLEProperty` and `BLEPermission` in `createCharacteristic()` |
 | `addDescriptor(new BLE2902())` | Automatic when using `BLEProperty::Notify` / `Indicate` |
+| `pRemoteChar->registerForNotify(cb)` | `remoteChr.subscribe(BLESubscription::Notify, cb)` |
 | `BLE2901` helper | `chr.setDescription()` |
 | `BLEAddress` | `BTAddress` |
 | `esp_ble_gap_ext_adv_params_t` with `BLEMultiAdvertising` | `setExtType()`, `setExtPhy()`, `setExtSID()`, `startExtended()` |
@@ -422,8 +463,11 @@ Detailed attribution and license notices are available in the source file header
 
 ## Resources and documentation
 
+- [Part 2: LE Audio and Auracast in Arduino ESP32 v4.0](/blog/2026/12/arduino-ble-audio/)
 - [BLE library README and security guide](https://github.com/espressif/arduino-esp32/blob/release/v4.0.x/libraries/BLE/README.md)
 - [BLE architecture and design documentation](https://github.com/espressif/arduino-esp32/blob/release/v4.0.x/libraries/BLE/DESIGN.md)
 - [BLE examples repository](https://github.com/espressif/arduino-esp32/tree/release/v4.0.x/libraries/BLE/examples)
+- [BLEAudio library README](https://github.com/espressif/arduino-esp32/blob/release/v4.0.x/libraries/BLEAudio/README.md)
+- [BLEAudio examples repository](https://github.com/espressif/arduino-esp32/tree/release/v4.0.x/libraries/BLEAudio/examples)
 - [BluetoothSerial examples repository](https://github.com/espressif/arduino-esp32/tree/release/v4.0.x/libraries/BluetoothSerial/examples)
 - [NimBLE-Arduino upstream project](https://github.com/h2zero/NimBLE-Arduino)
