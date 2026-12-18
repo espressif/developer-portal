@@ -1,5 +1,5 @@
 ---
-title: "Espressif Introduces ESP-Weaver: Bringing ESP RainMaker Devices to Home Assistant"
+title: "ESP-Weaver: Bringing ESP RainMaker Devices to Home Assistant"
 date: 2026-12-21
 authors:
   - "esp-rainmaker-team"
