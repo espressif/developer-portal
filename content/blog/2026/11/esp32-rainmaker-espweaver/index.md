@@ -1,6 +1,6 @@
 ---
 title: "Espressif Introduces ESP-Weaver: Bringing ESP RainMaker Devices to Home Assistant"
-date: 2026-12-14
+date: 2026-12-21
 authors:
   - "esp-rainmaker-team"
 tags:
@@ -8,7 +8,7 @@ tags:
   - Home Assistant
   - ESP-Weaver
   - IoT
-summary: "ESP-Weaver is Espressif's official Home Assistant integration for ESP RainMaker devices. YAML-based product Profiles map RainMaker parameters to Home Assistant entities, enabling local control and automations without changing the existing firmware."
+summary: "ESP-Weaver is Espressif's official Home Assistant integration for ESP RainMaker devices. YAML-based product Profiles map RainMaker parameters to Home Assistant entities, enabling local control and automations without changing the existing firmware. This article provides an overview of how ESP-Weaver works, its key capabilities, and how to get started."
 ---
 Both [ESP RainMaker](https://rainmaker.espressif.com) and [Home Assistant](https://www.home-assistant.io/) are widely used in the smart home space: one as an end-to-end smart device platform, the other as a leading open-source hub for local control and automation. Yet until now, connecting the two has required significant manual effort. Developers typically had to build custom cloud-to-cloud integrations, maintain separate bridges, or write bespoke scripts just to expose RainMaker devices to Home Assistant.
 
@@ -42,16 +42,16 @@ For RainMaker products already in production or under development, ESP-Weaver ad
 
 ## Key Capabilities and Ecosystem Expansion of ESP-Weaver
 
-ESP-Weaver bridges ESP RainMaker products and Home Assistant with minimal development overhead while making it easy to scale support across product lines. Below is an overview of its core capabilities: from onboarding shipped and new devices and mapping parameters via product Profiles, to maintaining reliable, encrypted local communication.
+ESP-Weaver bridges ESP RainMaker products and Home Assistant with minimal development overhead while making it easy to scale support across product lines. Below is an overview of its core capabilities, including onboarding existing or new devices, mapping parameters via product Profiles, and maintaining reliable, encrypted local communication.
 
 ### Add existing and new products
 
-For shipped RainMaker products, whether a firmware update is needed depends on whether local control is already enabled.
+For existing RainMaker products, whether a firmware update is needed depends on whether local control is already enabled.
 
 - **Local control enabled**: Devices can be added directly through ESP-Weaver.
 - **Local control not enabled**: Update the firmware to enable local control. For products that support OTA updates, this can be done through an OTA firmware update.
 
-For products under development, manufacturers should enable local control before finalizing the firmware and prepare a matching Profile, either by using a built-in reference Profile or creating a custom YAML one (as described below). The product can then integrate with Home Assistant out of the box when it ships.
+For products under development, manufacturers should enable local control before finalizing the firmware and prepare a matching Profile, either by using a built-in reference Profile or creating a custom YAML one (as described below). The product can then integrate with Home Assistant out of the box.
 
 Manufacturers do not need to move to another firmware ecosystem or rewrite the device application logic.
 
@@ -73,7 +73,7 @@ Manufacturers can submit Profiles for their products to the [esp-weaver-profiles
 
 When ESP-Weaver already supports an entity type, adding a new product only requires its Profile. The integration itself does not need to change.
 
-For details on mapping Profiles to firmware parameters, see [ESP-Weaver: Product Profile and Firmware Mapping](/to-be-added).
+For details on mapping Profiles to firmware parameters, see [ESP-Weaver: Product Profile and Firmware Mapping](https://github.com/espressif/esp_weaver/blob/master/docs/esp_weaver_product_profile_and_firmware_mapping.md).
 
 ### Local Communication Without Cloud Dependency
 
@@ -97,9 +97,9 @@ Adding an ESP RainMaker device to Home Assistant with ESP-Weaver involves two ma
 
 - **On the Home Assistant side**: After installing ESP-Weaver, open the setup wizard and select the manufacturer, product, and device. The device entities then appear in Home Assistant and can be added to dashboards and automations.
 
-For detailed instructions, see [ESP-Weaver User Guide: Integrating RainMaker Devices with Home Assistant](/to-be-added).
+For detailed instructions, see [ESP-Weaver User Guide: Integrating RainMaker Devices with Home Assistant](https://github.com/espressif/esp_weaver/blob/master/docs/esp_weaver_user_guide.md).
 
-Manufacturers who want their products to appear in the ESP-Weaver product list need to create and submit a Profile. See [ESP-Weaver: Product Profile and Firmware Mapping](/to-be-added).
+Manufacturers who want their products to appear in the ESP-Weaver product list need to create and submit a Profile. See [ESP-Weaver: Product Profile and Firmware Mapping](https://github.com/espressif/esp_weaver/blob/master/docs/esp_weaver_product_profile_and_firmware_mapping.md).
 
 ## Related Resources
 
