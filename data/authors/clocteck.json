@@ -1,0 +1,7 @@
+{
+    "name": "ClocTeck",
+    "type": "community",
+    "image": "img/authors/espressif.webp",
+    "bio": "The team behind HoloCubic and the SoftGPU software renderer.",
+    "social": [{"github": "https://github.com/clocteck"}]
+}
