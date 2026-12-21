@@ -1,0 +1,9 @@
+{
+    "name": "Sylvio Alves",
+    "type": "espressif",
+    "image" : "img/authors/sylvio-alves.webp",
+    "bio": "",
+    "social": [
+        { "github": "https://github.com/sylvioalves" }
+    ]
+}
