@@ -1,0 +1,14 @@
+{
+    "name": "Paulneja",
+    "type": "community",
+    "image": "img/authors/espressif.webp",
+    "bio": "Maintains Waiti Linux, a native Linux for the ESP32-S3.",
+    "social": [
+        {
+            "github": "https://github.com/paulneja"
+        },
+        {
+            "link": "https://waitilinux.org"
+        }
+    ]
+}
