@@ -1,6 +1,7 @@
 ---
 title: "Give an agent a phone: ESP32-S3 as AirPlay eyes and USB HID hands on a stock iPhone"
 date: 2026-12-04
+lastmod: 2026-12-22
 tags:
   - ESP32-S3
   - Arduino
@@ -148,7 +149,7 @@ A computer-side CLI (`npx -y esp32agent`, with an MCP mode) can drive the same b
 You can flash the board in two ways:
 
 - On a computer with [arduino-cli](https://arduino.github.io/arduino-cli/), the ESP32 core 3.3.x, and NimBLE-Arduino 2.5.x, run `hardware/flash.sh`.
-- Or use the browser installer at [handsy.tech/install](https://handsy.tech/install), which is the path that does not need a toolchain.
+- Or open the [browser installer](https://manina.ai/install) in Chrome or Edge on a computer. It flashes the board without a local build toolchain.
 
 The public TestFlight app is [ESP32 Agent](https://testflight.apple.com/join/1xQHgJcA). A demo of the agent working through a lesson on a real iPhone is on [YouTube](https://www.youtube.com/watch?v=Ly4im-P4jYg). Hackaday wrote about an earlier public build in [October 2026](https://hackaday.com/2026/10/14/ai-controls-iphone-via-esp32/).
 
