@@ -1,0 +1,10 @@
+{
+    "name": "Ayushman Bhattacharya",
+    "type": "community",
+    "image" : "img/authors/ayushman-bhattacharya.webp",
+    "bio": "Founder of Elixpo, B.Tech CSE student at JIS University",
+    "social": [
+        { "github": "https://github.com/Circuit-Overtime" },
+        { "linkedin": "https://www.linkedin.com/in/elixpo/" }
+    ]
+}
