@@ -678,13 +678,13 @@ collect_updated_articles_body_only() {
     # Flag to track if we found changes in frontmatter
     local has_frontmatter_changes=false
 
-    # Get the frontmatter end line from the original file
+    # Get the frontmatter end line from the original file (avoid early exit to prevent SIGPIPE on git show)
     local frontmatter_end
     frontmatter_end=$(git show "${merge_base}:${old_file}" | awk '
       BEGIN { count=0 }
       NR == 1 { sub(/^\xef\xbb\xbf/, "") }
       { sub(/\r$/, "") }
-      /^---$/ { count++; if(count==2) { print NR; exit } }
+      /^---$/ { count++; if (count == 2) { print NR } }
     ')
 
     # If we couldn't find frontmatter end, assume no frontmatter
@@ -867,7 +867,8 @@ validate_aliases_in_renamed_articles() {
       continue
     fi
 
-    redirect_target=$(sed -nE 's/.*http-equiv="refresh"[[:space:]]+content="[0-9]+;[[:space:]]*url=([^"]+)".*/\1/p' "$redirect_html" | head -n 1)
+    redirect_target=$(sed -nE 's/.*http-equiv="refresh"[[:space:]]+content="[0-9]+;[[:space:]]*url=([^"]+)".*/\1/p' "$redirect_html")
+    redirect_target="${redirect_target%%$'\n'*}"
 
     if [[ "$redirect_target" != "$expected_target" ]]; then
       echo "❌ Alias redirect for $old_url does not point to the expected URL."
