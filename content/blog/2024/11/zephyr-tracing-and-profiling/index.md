@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Introduction to Zephyr OS Tracing and Profiling"
 date: 2024-11-15
 lastmod: 2025-09-25

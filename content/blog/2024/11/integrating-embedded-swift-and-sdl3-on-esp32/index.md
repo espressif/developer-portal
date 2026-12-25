@@ -1,4 +1,4 @@
-﻿---
+---
 title: "Integrating Embedded Swift and SDL3 on ESP32"
 date: 2024-11-27
 showAuthor: false
