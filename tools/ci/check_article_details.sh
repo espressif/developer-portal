@@ -796,48 +796,94 @@ validate_aliases_in_renamed_articles() {
   echo "Validating aliases in renamed articles for URL redirects..."
 
   local job_error=0
+  local HUGO_ALIAS_CONTENT="${TEMP_DIR}/alias-content"
+  local HUGO_ALIAS_PUBLIC="${TEMP_DIR}/alias-public"
+  local HUGO_ALIAS_LOG="${TEMP_DIR}/alias-hugo.log"
+  local ALIAS_BASE_URL="https://example.org/"
+  local has_valid_articles=0
 
+  mkdir -p "$HUGO_ALIAS_CONTENT"
+
+  # Stage only renamed article folders for a fast, isolated Hugo build
   while IFS='>' read -r old_name new_name; do
-    old_name=$(echo "$old_name" | xargs)   # trim spaces
+    old_name=$(echo "$old_name" | xargs)
     new_name=$(echo "$new_name" | xargs)
+    [[ -z "$old_name" || -z "$new_name" ]] && continue
 
-    index_file="$new_name"
+    if [[ ! -f "$new_name" ]]; then
+      echo
+      echo "Article: $new_name"
+      echo "❌ index.md not found at $new_name"
+      job_error=1
+      continue
+    fi
+
+    local new_dir rel_dir
+    new_dir="$(dirname "$new_name")"
+    rel_dir="${new_dir#content/}"
+    mkdir -p "$HUGO_ALIAS_CONTENT/$rel_dir"
+    cp -r "$new_dir"/. "$HUGO_ALIAS_CONTENT/$rel_dir/"
+    has_valid_articles=1
+  done < "$TEMP_DIR/folders-renamed.txt"
+
+  if [[ "$has_valid_articles" -eq 0 ]]; then
+    return 1
+  fi
+
+  # Build renamed articles into a temporary destination directory
+  if ! hugo \
+    --environment preview \
+    --contentDir "$HUGO_ALIAS_CONTENT" \
+    --destination "$HUGO_ALIAS_PUBLIC" \
+    --baseURL "$ALIAS_BASE_URL" \
+    > "$HUGO_ALIAS_LOG" 2>&1; then
+    echo "❌ Hugo build failed while validating alias redirects:"
+    cat "$HUGO_ALIAS_LOG"
+    return 1
+  fi
+
+  # Verify that each old URL produces a working redirect to the new URL
+  while IFS='>' read -r old_name new_name; do
+    old_name=$(echo "$old_name" | xargs)
+    new_name=$(echo "$new_name" | xargs)
+    [[ -z "$old_name" || -z "$new_name" || ! -f "$new_name" ]] && continue
+
+    local old_url new_url redirect_html target_html expected_target redirect_target
+    old_url="$(dirname "$old_name" | sed 's:^content::')/"
+    new_url="$(dirname "$new_name" | sed 's:^content::')/"
+    redirect_html="${HUGO_ALIAS_PUBLIC}${old_url}index.html"
+    target_html="${HUGO_ALIAS_PUBLIC}${new_url}index.html"
+    expected_target="${ALIAS_BASE_URL}${new_url#/}"
 
     echo
-    echo "Article: $index_file"
+    echo "Article: $new_name"
 
-    if [ ! -f "$index_file" ]; then
-      echo "❌ index.md not found in $new_name"
+    if [[ ! -f "$redirect_html" ]]; then
+      echo "❌ Missing or broken alias redirect for old URL: $old_url"
+      echo "   Expected in YAML header:"
+      echo "aliases:"
+      echo "  - $old_url"
       job_error=1
+      continue
     fi
 
-    alias_path=$(dirname "$old_name" | sed 's:^content::')
+    redirect_target=$(sed -nE 's/.*http-equiv="refresh"[[:space:]]+content="[0-9]+;[[:space:]]*url=([^"]+)".*/\1/p' "$redirect_html" | head -n 1)
 
-    if ! awk -v alias="$alias_path" '
-        # Detect aliases: section
-        $0 ~ /^aliases:/ { in_aliases=1; next }
-
-        # Stop when a new YAML root key starts
-        in_aliases && $0 ~ /^[A-Za-z0-9_-]+:/ { in_aliases=0 }
-
-        # Check only bullet lines: "- something"
-        in_aliases && $0 ~ /^[[:space:]]*-/ {
-            if (index($0, alias) > 0) {
-                found=1
-            }
-        }
-
-        END { exit(!found) }
-    ' "$index_file"
-    then
-        echo "❌ Missing or incorrect alias for old URL redirects"
-        echo "   Expected in YAML header:"
-        echo "aliases:"
-        echo "  - $alias_path"
-        job_error=1
-    else
-        echo "Alias validated successfully."
+    if [[ "$redirect_target" != "$expected_target" ]]; then
+      echo "❌ Alias redirect for $old_url does not point to the expected URL."
+      echo "   Expected: $expected_target"
+      echo "   Actual:   ${redirect_target:-<no meta refresh redirect found>}"
+      job_error=1
+      continue
     fi
+
+    if [[ ! -f "$target_html" ]]; then
+      echo "❌ Redirect target page was not generated: $new_url"
+      job_error=1
+      continue
+    fi
+
+    echo "Alias redirect validated successfully: $old_url -> $new_url"
   done < "$TEMP_DIR/folders-renamed.txt"
 
   if [ "$job_error" -eq 0 ]; then
