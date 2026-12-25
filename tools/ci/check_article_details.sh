@@ -171,9 +171,11 @@ collect_changed_files() {
   git diff --name-status "$base_ref"...HEAD \
     | grep -E '^[MR][0-9]*[[:space:]]+content/(blog|workshops)/.*/index\.md' \
     | awk '
-        $1=="M" {print $2}
-        $1 ~ /^R/ && $1!="R100" {print $3}
-      ' > "$TEMP_DIR/index-updated.txt" || true
+        $1=="M" {print $2 "\t" $2}
+        $1 ~ /^R/ && $1!="R100" {print $2 "\t" $3}
+      ' > "$TEMP_DIR/index-updated-pairs.txt" || true
+
+  cut -f2 "$TEMP_DIR/index-updated-pairs.txt" > "$TEMP_DIR/index-updated.txt" || true
 
   echo
   echo "List of updated index files:"
@@ -660,35 +662,37 @@ validate_author_presence() {
 collect_updated_articles_body_only() {
   local base_ref="$1"
   local output_file="${3:-$TEMP_DIR/index-updated-body.txt}"
+  local merge_base
+  merge_base=$(git merge-base "$base_ref" HEAD)
 
   > "$output_file"  # Clear output file
 
-  while IFS= read -r file; do
+  while IFS=$'\t' read -r old_file new_file; do
     # Skip empty lines
-    [[ -z "$file" ]] && continue
+    [[ -z "$old_file" || -z "$new_file" ]] && continue
 
-    # Get the diff for this specific file
+    # Get the diff between the base blob (old path) and HEAD blob (new path)
     local diff_output
-    diff_output=$(git diff -U0 "$base_ref"...HEAD -- "$file")
+    diff_output=$(git diff -U0 "${merge_base}:${old_file}" "HEAD:${new_file}")
 
     # Flag to track if we found changes in frontmatter
     local has_frontmatter_changes=false
+
+    # Get the frontmatter end line from the original file
+    local frontmatter_end
+    frontmatter_end=$(git show "${merge_base}:${old_file}" | awk '
+      BEGIN { count=0 }
+      /^---$/ { count++; if(count==2) { print NR; exit } }
+    ')
+
+    # If we couldn't find frontmatter end, assume no frontmatter
+    [[ -z "$frontmatter_end" ]] && frontmatter_end=0
 
     # Parse the diff output looking for change hunks
     while IFS= read -r line; do
       # Look for hunk headers like @@ -1,5 +1,5 @@
       if [[ "$line" =~ ^@@\ -([0-9]+) ]]; then
         local start_line="${BASH_REMATCH[1]}"
-
-        # Get the frontmatter end line from the original file
-        local frontmatter_end
-        frontmatter_end=$(git show "$base_ref:$file" | awk '
-          BEGIN { count=0 }
-          /^---$/ { count++; if(count==2) { print NR; exit } }
-        ')
-
-        # If we couldn't find frontmatter end, assume no frontmatter
-        [[ -z "$frontmatter_end" ]] && frontmatter_end=0
 
         # If this hunk starts within the frontmatter section (line 1 to frontmatter_end)
         if [[ $start_line -le $frontmatter_end ]]; then
@@ -700,9 +704,9 @@ collect_updated_articles_body_only() {
 
     # If no frontmatter changes detected, add to output
     if [[ "$has_frontmatter_changes" == false ]]; then
-      echo "$file" >> "$output_file"
+      echo "$new_file" >> "$output_file"
     fi
-  done < "$TEMP_DIR/index-updated.txt"
+  done < "$TEMP_DIR/index-updated-pairs.txt"
 
   echo
   echo "List of updated articles with body-only changes:"
