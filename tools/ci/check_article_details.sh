@@ -682,6 +682,8 @@ collect_updated_articles_body_only() {
     local frontmatter_end
     frontmatter_end=$(git show "${merge_base}:${old_file}" | awk '
       BEGIN { count=0 }
+      NR == 1 { sub(/^\xef\xbb\xbf/, "") }
+      { sub(/\r$/, "") }
       /^---$/ { count++; if(count==2) { print NR; exit } }
     ')
 
