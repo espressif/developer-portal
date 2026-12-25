@@ -13,7 +13,7 @@ aliases:
 
 The BSP (Board Support Package) from Espressif is ready to use package for selected boards (usually for Espressif's and M5Stack boards). This package contains main initialization functions for features, which the board contains. For example **display** and **touch** initialization, **file system** initialization, **audio** if available, **LEDs** and **buttons**. **This is the easy way, how to start developing with your board.** Except initialization functions, there are examples for selected board too.
 
-More about using common BSP, you can read [here](https://developer.espressif.com/blog/simplify-embedded-projects-with-esp-bsp/)
+More about using common BSP, you can read [here](https://developer.espressif.com/blog/2024/06/simplify-embedded-projects-with-esp-bsp/)
 
 > Mainly, the BSP was only for boards with display or audio. Now, you can use it for any DevKit!
 

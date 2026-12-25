@@ -26,16 +26,16 @@ Matter is an initiative of the [Connectivity Standards Alliance](http://csa-iot.
 
 Conceptual articles explaining how Matter works.
 
-- [Announcing Matter](/blog/announcing-matter-previously-chip-on-esp32)
-- [What does Matter mean to you?](/blog/what-does-matter-mean-to-you)
-- [Matter: Clusters, Attributes, Commands](/blog/matter-clusters-attributes-commands)
-- [Matter: Device-to-Device Automations](/blog/matter-device-to-device-automations)
-- [Matter: Bridge for non-Matter Devices](/blog/matter-bridge-for-non-matter-devices)
-- [Matter: Thread Border Router](/blog/matter-thread-border-router-in-matter)
-- [Matter: Multi-Admin, Identifiers, and Fabrics](/blog/matter-multi-admin-identifiers-and-fabrics)
-- [Matter Security Model](/blog/matter-security-model)
-- [Matter: Distributed Compliance Ledger](/blog/matter-distributed-compliance-ledger-dcl)
-- [Matter and Certificate Revocation](/blog/matter-and-certificate-revocation)
+- [Announcing Matter](/blog/2021/05/announcing-matter-previously-chip-on-esp32/)
+- [What does Matter mean to you?](/blog/2021/11/what-does-matter-mean-to-you/)
+- [Matter: Clusters, Attributes, Commands](/blog/2021/11/matter-clusters-attributes-commands/)
+- [Matter: Device-to-Device Automations](/blog/2021/12/matter-device-to-device-automations/)
+- [Matter: Bridge for non-Matter Devices](/blog/2021/12/matter-bridge-for-non-matter-devices/)
+- [Matter: Thread Border Router](/blog/2022/01/matter-thread-border-router-in-matter/)
+- [Matter: Multi-Admin, Identifiers, and Fabrics](/blog/2022/01/matter-multi-admin-identifiers-and-fabrics/)
+- [Matter Security Model](/blog/2022/02/matter-security-model/)
+- [Matter: Distributed Compliance Ledger](/blog/2022/03/matter-distributed-compliance-ledger-dcl/)
+- [Matter and Certificate Revocation](/blog/2023/10/matter-and-certificate-revocation/)
 - [Building Hardware-Enforced Trust into Matter Devices with ESP-TEE](/blog/2025/09/matter_w_esp_tee_c6)
 - [Introducing Matter Cameras](/blog/2026/01/introducing-esp-matter-camera)
 
@@ -43,9 +43,9 @@ Conceptual articles explaining how Matter works.
 
 Espressif services and tooling for building and shipping Matter devices.
 
-- [Accelerating Matter Device Manufacturing](/blog/accelerating-matter-device-manufacturing)
-- [Matter: Improvements to Espressif DAC Provisioning Service](/blog/matter-improvements-to-espressif-dac-provisioning-service)
-- [Announcing ESP ZeroCode ExL Module](/blog/esp-zerocode-exl-module-powered-by-aws-iot-expresslink-simplifying-matter-compatible)
+- [Accelerating Matter Device Manufacturing](/blog/2023/02/accelerating-matter-device-manufacturing/)
+- [Matter: Improvements to Espressif DAC Provisioning Service](/blog/2024/10/matter-improvements-to-espressif-dac-provisioning-service/)
+- [Announcing ESP ZeroCode ExL Module](/blog/2023/11/esp-zerocode-exl-module-powered-by-aws-iot-expresslink-simplifying-matter-compatible/)
 - [Introducing ESP LowCode Matter: Simplified Device Development](/blog/2025/02/introducing-esp-lowcode-matter)
 - [RED-DA Compliant Matter devices with ESP-ZeroCode](/blog/2025/12/red_da_matter_esp_zerocode)
 

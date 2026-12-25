@@ -45,7 +45,7 @@ In the solution, the Host Wi-Fi SoC operates the Espressif Thread BR and OpenThr
 
 ## Networking Features
 
-A previous blog [Thread Border Router in Matter](/blog/matter-thread-border-router-in-matter) introduces the role of the Thread Border Router in Matter scenario. Here are the key networking features supported by the ESP Thread BR:
+A previous blog [Thread Border Router in Matter](/blog/2022/01/matter-thread-border-router-in-matter/) introduces the role of the Thread Border Router in Matter scenario. Here are the key networking features supported by the ESP Thread BR:
 
 - __Bi-directional IPv6 connectivity__
 

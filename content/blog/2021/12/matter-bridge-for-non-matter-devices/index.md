@@ -15,7 +15,7 @@ tags:
 aliases:
   - /blog/matter-bridge-for-non-matter-devices/
 ---
-[*Espressif Matter Series*](/blog/matter)* #4*
+[*Espressif Matter Series*](/blog/2021/11/matter/)* #4*
 
 Several big IoT ecosystems have announced integrated support for Matter, e.g., Amazon, Apple, Google and Samsung. It’s exciting to expect that more and more devices from multiple brands work natively together, under a bigger Matter ecosystem.
 
@@ -43,7 +43,7 @@ Below is an example of Matter-Zigbee Bridge, it bridges two Zigbee lights to Mat
 
 ## Bridge Data Model
 
-In the previous article [Matter: Clusters, Attributes, Commands](/blog/matter-clusters-attributes-commands), we talked about the Matter Data Model, below is a Data Model example of a Matter Bridge device.
+In the previous article [Matter: Clusters, Attributes, Commands](/blog/2021/11/matter-clusters-attributes-commands/), we talked about the Matter Data Model, below is a Data Model example of a Matter Bridge device.
 
 {{< figure
     default=true

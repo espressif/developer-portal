@@ -213,7 +213,7 @@ While TinyGo excels at simplicity, advanced AI requires C/C++ libraries:
 - Activation functions
 
 **Portal Article Reference:**
-- [ESP32-S3 Edge-AI: Human Activity Recognition](/blog/esp32-s3-edge-ai-human-activity-recognition-using-accelerometer-data-and-esp-dl/)
+- [ESP32-S3 Edge-AI: Human Activity Recognition](/blog/2023/06/esp32-s3-edge-ai-human-activity-recognition-using-accelerometer-data-and-esp-dl/)
 - Accelerometer-based activity recognition
 - ESP-DL model deployment
 - Real-time inference
@@ -397,13 +397,13 @@ func displayActivity(activity string) {
 - ESP-DL framework usage
 
 **Activity Recognition:**
-- [ESP32-S3 Edge-AI: Human Activity Recognition](/blog/esp32-s3-edge-ai-human-activity-recognition-using-accelerometer-data-and-esp-dl/)
+- [ESP32-S3 Edge-AI: Human Activity Recognition](/blog/2023/06/esp32-s3-edge-ai-human-activity-recognition-using-accelerometer-data-and-esp-dl/)
 - Accelerometer data analysis
 - Deep learning models
 - Real-time inference
 
 **Advanced Topics:**
-- [Hand Gesture Recognition with ESP-DL](/blog/hand-gesture-recognition-on-esp32-s3-with-esp-deep-learning/)
+- [Hand Gesture Recognition with ESP-DL](/blog/2022/12/hand-gesture-recognition-on-esp32-s3-with-esp-deep-learning/)
 - [ESP32-S3 SparkBot AI Applications](/blog/2025/04/esp32-s3-sparkbot/)
 
 ### Resources

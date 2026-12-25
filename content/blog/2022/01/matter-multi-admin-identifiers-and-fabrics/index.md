@@ -13,9 +13,9 @@ tags:
 aliases:
   - /blog/matter-multi-admin-identifiers-and-fabrics/
 ---
-[*Espressif Matter Series*](/blog/matter)* #6*
+[*Espressif Matter Series*](/blog/2021/11/matter/)* #6*
 
-[This is article #6 in the [Espressif Matter Series](/blog/matter) of articles. You may read the first part [here](/blog/what-does-matter-mean-to-you).]
+[This is article #6 in the [Espressif Matter Series](/blog/2021/11/matter/) of articles. You may read the first part [here](/blog/2021/11/what-does-matter-mean-to-you/).]
 
 In the previous articles we talked about Matter devices communicating with each other by themselves, or Matter devices participating in multiple ecosystems *simultaneously.*
 

@@ -22,5 +22,5 @@ Amazon FreeRTOS is an operating system for microcontrollers that extends the Fre
 
 Some relevant articles:
 
-- [Amazon FreeRTOS and ESP32](/blog/amazon-freertos-esp32-support)
-- [Managing OTA Firmware Upgrades](/blog/esp32-ota-updates-amazon-freertos)
+- [Amazon FreeRTOS and ESP32](/blog/2018/06/amazon-freertos-esp32-support/)
+- [Managing OTA Firmware Upgrades](/blog/2018/09/esp32-ota-updates-amazon-freertos/)

@@ -13,7 +13,7 @@ tags:
   - ESP32
 ---
 
-At Espressif Systems, we are continuously striving to make device development easier for device makers. For Matter devices, we [launched](https://developer.espressif.com/blog/announcing-esp-zerocode/) the [ESP ZeroCode](https://zerocode.espressif.com/) solution, simplifying the device development by removing the software development efforts. Allowing product customizations to a limited extent, ESP ZeroCode is well-suited for those who want to launch connected products without having to build them from scratch using the [ESP Matter](https://github.com/espressif/esp-matter) or the [Connectedhomeip (CHIP)](https://github.com/project-chip/connectedhomeip) SDK.
+At Espressif Systems, we are continuously striving to make device development easier for device makers. For Matter devices, we [launched](https://developer.espressif.com/blog/2023/08/announcing-esp-zerocode/) the [ESP ZeroCode](https://zerocode.espressif.com/) solution, simplifying the device development by removing the software development efforts. Allowing product customizations to a limited extent, ESP ZeroCode is well-suited for those who want to launch connected products without having to build them from scratch using the [ESP Matter](https://github.com/espressif/esp-matter) or the [Connectedhomeip (CHIP)](https://github.com/project-chip/connectedhomeip) SDK.
 
 Today, we announce our [ESP LowCode Matter](https://github.com/espressif/esp-lowcode-matter) solution that achieves the best of both worlds by continuing to retain simplicity of ESP ZeroCode and providing the ability to customize, with ease, the typical parts of an application.
 

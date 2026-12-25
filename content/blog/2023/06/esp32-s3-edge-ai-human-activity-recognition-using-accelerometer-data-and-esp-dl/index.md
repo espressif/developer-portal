@@ -33,9 +33,9 @@ __Espressif System provides a framework ESP-DL that can be used to deploy your h
 Before getting a deep dive into ESP-DL, we assume that readers have knowledge about:
 
 - Building and training neural networks. ([Check out the basics of deep learning](https://www.youtube.com/watch?v=WvoLTXIjBYU))
-- ESP-IDF [release/v4.4](https://github.com/espressif/esp-idf/tree/release/v4.4) environment. (For more details, follow [setting-up ESP-IDF environment](https://www.youtube.com/watch?v=byVPAfodTyY) or [tool chain for ESP-IDF](/blog/esp-idf-development-tools-guide-part-i))
+- ESP-IDF [release/v4.4](https://github.com/espressif/esp-idf/tree/release/v4.4) environment. (For more details, follow [setting-up ESP-IDF environment](https://www.youtube.com/watch?v=byVPAfodTyY) or [tool chain for ESP-IDF](/blog/2021/06/esp-idf-development-tools-guide-part-i/))
 - Working knowledge of [basic C](https://www.youtube.com/watch?v=KJgsSFOSQv0&t=12665s) and C++ language
-- Converting model into [ESP-DL formate](/blog/hand-gesture-recognition-on-esp32-s3-with-esp-deep-learning)
+- Converting model into [ESP-DL formate](/blog/2022/12/hand-gesture-recognition-on-esp32-s3-with-esp-deep-learning/)
 
 __Note:__  Please use ESP-IDF release/v4.4 on the commit “cc71308e2fdce1d6d27fc52d39943f5d0fb83f35” to reproduce the same results
 
@@ -45,7 +45,7 @@ __Note:__  Please use ESP-IDF release/v4.4 on the commit “cc71308e2fdce1d6d27f
 
 A convolution neural network is designed using [accelerometer data](https://www.cis.fordham.edu/wisdm/dataset.php) to recognize human activity.
 
-**In this blog we will not focus on the *[*development*](https://www.youtube.com/watch?v=lUI6VMj43PE)* and conversion of neural networks to *[*ESP-Dl format*](/blog/hand-gesture-recognition-on-esp32-s3-with-esp-deep-learning)*.*
+**In this blog we will not focus on the *[*development*](https://www.youtube.com/watch?v=lUI6VMj43PE)* and conversion of neural networks to *[*ESP-Dl format*](/blog/2022/12/hand-gesture-recognition-on-esp32-s3-with-esp-deep-learning/)*.*
 
 ## 1.1 ESP-IDF Project Hierarchy
 

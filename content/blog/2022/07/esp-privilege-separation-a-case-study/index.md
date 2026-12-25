@@ -13,7 +13,7 @@ tags:
 aliases:
   - /blog/esp-privilege-separation-a-case-study/
 ---
-In the [previous post](/blog/introducing-esp-privilege-separation), we introduced ESP Privilege Separation, a framework to achieve “user-kernel” separation and isolation on ESP32-C3 SoC. There are multiple ways of applying this framework to your project. This post presents a case study of integrating ESP-RainMaker, a real-world IoT application, with the ESP Privilege Separation framework.
+In the [previous post](/blog/2022/06/introducing-esp-privilege-separation/), we introduced ESP Privilege Separation, a framework to achieve “user-kernel” separation and isolation on ESP32-C3 SoC. There are multiple ways of applying this framework to your project. This post presents a case study of integrating ESP-RainMaker, a real-world IoT application, with the ESP Privilege Separation framework.
 
 ESP-RainMaker offers a complete ecosystem to build connected AIoT products. Please refer to [this link](https://rainmaker.espressif.com) for more details.
 

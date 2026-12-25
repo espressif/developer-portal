@@ -23,7 +23,7 @@ To meet these evolving demands, three core technologies have become staples of m
 * __Secure bootloaders__ verify the integrity and authenticity of firmware before execution. By checking digital signatures during the boot process, they prevent unauthorized or malicious code from running on the device
 
 {{< alert icon="circle-info" cardColor="#b3e0f2" iconColor="#04a5e5">}}
-In the following assignments, you will enable these features on the hardware. If you don't feel comfortable, you can follow the developer portal article to [emulate security features using QEMU](https://developer.espressif.com/blog/trying-out-esp32-c3s-security-features-using-qemu/).
+In the following assignments, you will enable these features on the hardware. If you don't feel comfortable, you can follow the developer portal article to [emulate security features using QEMU](https://developer.espressif.com/blog/2024/04/trying-out-esp32-c3s-security-features-using-qemu/).
 {{< /alert >}}
 
 Together, these features form a foundational security layer, helping developers build devices that are compliant with new regulations and resilient against real-world threats.

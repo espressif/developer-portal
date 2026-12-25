@@ -21,7 +21,7 @@ In this article, we'll explore how to use Embedded Swift to develop graphical ap
 
 Specifically, we'll focus on the ESP32-C3 and ESP32-C6 microcontrollers, showcasing how to build and deploy Swift applications that utilize SDL3 for graphics rendering. 
 
-If you're new to Embedded Swift, we recommend that you start by checking the article [Build Embedded Swift Application for ESP32-C6](/blog/build-embedded-swift-application-for-esp32c6/).
+If you're new to Embedded Swift, we recommend that you start by checking the article [Build Embedded Swift Application for ESP32-C6](/blog/2024/07/build-embedded-swift-application-for-esp32c6/).
 
 The full project is available at [GitHub repository](https://github.com/georgik/esp32-sdl3-swift-example).
 
@@ -437,7 +437,7 @@ We encourage you to explore the [GitHub repository](https://github.com/georgik/e
 ## References
 
 - [Swift for ESP32 - Espressif Developer Portal](https://developer.espressif.com/tags/swift/)
-- [Using ESP-BSP with DevKits](https://developer.espressif.com/blog/using-esp-bsp-with-devkits/)
+- [Using ESP-BSP with DevKits](https://developer.espressif.com/blog/2024/09/using-esp-bsp-with-devkits/)
 - [ESP32 SDL3 Swift Example - GitHub](https://github.com/georgik/esp32-sdl3-swift-example)
 - [VS Code - Wokwi plugin](https://docs.wokwi.com/vscode/getting-started)
 - [JetBrains IDE - Wokwi plugin](https://plugins.jetbrains.com/plugin/23826-wokwi-simulator)

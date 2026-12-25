@@ -13,11 +13,11 @@ tags:
 aliases:
   - /blog/matter-clusters-attributes-commands/
 ---
-[*Espressif Matter Series*](/blog/matter)* #2*
+[*Espressif Matter Series*](/blog/2021/11/matter/)* #2*
 
-[This is article #2 in the [Espressif Matter Series](/blog/matter) of articles. You may read the first part [here](/blog/what-does-matter-mean-to-you).]
+[This is article #2 in the [Espressif Matter Series](/blog/2021/11/matter/) of articles. You may read the first part [here](/blog/2021/11/what-does-matter-mean-to-you/).]
 
-In the previous article we looked at [what does Matter mean to you](/blog/what-does-matter-mean-to-you). Today, let’s talk about an important part of Matter, its data model. The data model of Matter defines the typical elements that go into making of a typical Matter *node*. As a device developer, you would typically express the capabilities of your device through this data model.
+In the previous article we looked at [what does Matter mean to you](/blog/2021/11/what-does-matter-mean-to-you/). Today, let’s talk about an important part of Matter, its data model. The data model of Matter defines the typical elements that go into making of a typical Matter *node*. As a device developer, you would typically express the capabilities of your device through this data model.
 
 {{< figure
     default=true
@@ -105,4 +105,4 @@ Finally, earlier we talked about the endpoint 0, this is an endpoint with a “R
 
 This was a short overview of the commonly used elements of the Matter Data Model. Hope it helps you to envision how your device’s capabilities aligns with the Matter Data Model.
 
-This article is a part of a series of articles [*Espressif Matter Series*](/blog/matter). You may read the next article that talks about [Matter: Device-to-Device Automations](/blog/matter-device-to-device-automations).
+This article is a part of a series of articles [*Espressif Matter Series*](/blog/2021/11/matter/). You may read the next article that talks about [Matter: Device-to-Device Automations](/blog/2021/12/matter-device-to-device-automations/).

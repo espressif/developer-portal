@@ -53,7 +53,7 @@ With the introduction of [no_std support](https://www.youtube.com/live/Ao2gXd_Cg
 
 ## Advantages for Embedded Rust Developers
 
-Many advantages of Rust for embedded development were described in the article [Rust + Embedded: A Development Power Duo](https://developer.espressif.com/blog/rust-embedded-a-development-power-duo/).
+Many advantages of Rust for embedded development were described in the article [Rust + Embedded: A Development Power Duo](https://developer.espressif.com/blog/2023/04/rust-embedded-a-development-power-duo/).
 
 Here are some specific advantages of using ECS in Rust applications:
 
@@ -204,7 +204,7 @@ The integration of no_std support into Bevy ECS opens up exciting new possibilit
 
 ## Recommended IDE for Development
 
-[Rust Rover](https://www.jetbrains.com/rust/) or [CLion with Rust Rover plugin](https://developer.espressif.com/blog/clion/) are great tools for Rust Embedded Development.
+[Rust Rover](https://www.jetbrains.com/rust/) or [CLion with Rust Rover plugin](https://developer.espressif.com/blog/2025/03/clion/) are great tools for Rust Embedded Development.
 
 Another great option is [VS Code](https://code.visualstudio.com/) with Rust plugins.
 

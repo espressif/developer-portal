@@ -25,9 +25,9 @@ ESP ZeroCode allows device makers to instantly specify, build and launch connect
 
 The various articles on ESP ZeroCode are available below:
 
-- Matter based connected devices: [Announcing ESP ZeroCode](/blog/announcing-esp-zerocode)
-- Appliances with Matter and Cloud Connectivity: [Announcing ESP ZeroCode ExL Module](/blog/esp-zerocode-exl-module-powered-by-aws-iot-expresslink-simplifying-matter-compatible)
-- [What’s new with ESP ZeroCode](/blog/whats-new-with-esp-zerocode)
+- Matter based connected devices: [Announcing ESP ZeroCode](/blog/2023/08/announcing-esp-zerocode/)
+- Appliances with Matter and Cloud Connectivity: [Announcing ESP ZeroCode ExL Module](/blog/2023/11/esp-zerocode-exl-module-powered-by-aws-iot-expresslink-simplifying-matter-compatible/)
+- [What’s new with ESP ZeroCode](/blog/2024/04/whats-new-with-esp-zerocode/)
 
 ## Podcast
 

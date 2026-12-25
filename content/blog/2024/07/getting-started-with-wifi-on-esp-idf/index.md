@@ -30,7 +30,7 @@ By the end of this tutorial, you will be able to:
 -->
 The ESP-IDF framework is used extensively for this tutorial, hence it is important to have the framework installed and to have some basic familiarity with it.
 
-To install and get started with ESP-IDF, kindly refer to the tutorial [here](https://developer.espressif.com/blog/getting-started-with-esp-idf).
+To install and get started with ESP-IDF, kindly refer to the tutorial [here](https://developer.espressif.com/blog/2024/07/getting-started-with-esp-idf/).
 
 
 ## Introduction

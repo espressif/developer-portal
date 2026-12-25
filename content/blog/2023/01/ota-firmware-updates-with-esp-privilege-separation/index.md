@@ -19,7 +19,7 @@ Over-The-Air (OTA) firmware update is one of the most important feature of any c
 
 Over the Air updates in ESP-IDF uses two partition system to achieve fail-safe firmware updates.
 
-We have already covered it in detail in one of our previous blog posts: [OTA update frameworks](/blog/ota-updates-framework)
+We have already covered it in detail in one of our previous blog posts: [OTA update frameworks](/blog/2020/12/ota-updates-framework/)
 
 ## OTA update workflow under ESP Privilege Separation
 

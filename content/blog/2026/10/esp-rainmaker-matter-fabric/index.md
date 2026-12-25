@@ -23,7 +23,7 @@ Put the two together, and RainMaker adds what Matter itself does not have: end-u
 
 Think of a Matter Fabric as one trusted circle in the home: the lights, plugs, phone app, and hub that are allowed to see each other and work together as part of the same ecosystem. You add a device to that circle from a phone—usually by scanning a code. After that, members of the circle can talk securely on the local network.
 
-The same lamp can sit in more than one circle at once. That is Multi-Admin: it can belong to your brand and to a mainstream ecosystem at the same time, and each circle only sees its own membership. If you want the technical version—identifiers, certificates, and how a second circle is added—see [Matter: Multi-Admin, Identifiers, and Fabrics](https://developer.espressif.com/blog/matter-multi-admin-identifiers-and-fabrics/).
+The same lamp can sit in more than one circle at once. That is Multi-Admin: it can belong to your brand and to a mainstream ecosystem at the same time, and each circle only sees its own membership. If you want the technical version—identifiers, certificates, and how a second circle is added—see [Matter: Multi-Admin, Identifiers, and Fabrics](https://developer.espressif.com/blog/2022/01/matter-multi-admin-identifiers-and-fabrics/).
 
 ESP RainMaker attaches that circle to an end-user account in the cloud, so the end user can manage and maintain it.
 
@@ -57,7 +57,7 @@ ESP RainMaker is built on AWS serverless architecture. Private deployments keep 
 
 ## Thread devices on the same Fabric
 
-A [Thread Border Router (TBR)](https://developer.espressif.com/blog/matter-thread-border-router-in-matter/) connects Thread devices to the rest of the home network so Matter-over-Thread products can join the same Fabric as Wi-Fi Matter devices. TBR support can be enabled in the [`matter_controller`](https://github.com/espressif/esp-rainmaker/tree/master/examples/matter/matter_controller) example, so one hub can act as both a Matter controller and a TBR. The ESP RainMaker app can add a TBR, keep Thread network information, and use that information during Matter commissioning.
+A [Thread Border Router (TBR)](https://developer.espressif.com/blog/2022/01/matter-thread-border-router-in-matter/) connects Thread devices to the rest of the home network so Matter-over-Thread products can join the same Fabric as Wi-Fi Matter devices. TBR support can be enabled in the [`matter_controller`](https://github.com/espressif/esp-rainmaker/tree/master/examples/matter/matter_controller) example, so one hub can act as both a Matter controller and a TBR. The ESP RainMaker app can add a TBR, keep Thread network information, and use that information during Matter commissioning.
 
 ## Matter-ready upgrades for existing devices
 

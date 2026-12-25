@@ -62,7 +62,7 @@ ESP-IDF je **samostatný framework**, který lze používat i bez VSCode a plugi
 ESP-IDF VSCode plugin je **wrapper/adaptér**, který zpřístupňuje funkcionalitu ESP-IDF ve VSCode. Jinak řečeno, propojuje VSCode a framework ESP-IDF: vytváří GUI v podobě *ESP-IDF Exploreru* a zároveň se stará o to, aby tlačítka plnila svou funkci, výstup příkazů se korektně zobrazoval ve VSCode, aby se konfigurace frameworku správně projevila a podobně. Ke svému fungování ale potřebuje právě i frameowrk, který běží v pozadí.
 
 {{< alert icon="circle-info">}}
-Samotný ESP-IDF framework se dá používat i jinak, než jen s pluginem do VSCode. Podporu pro něj má [Clion](https://developer.espressif.com/blog/clion/), [Eclipse](https://developer.espressif.com/blog/eclipse-plugin-for-esp-idf/) a v neposlední řadě ho můžete používat samostatně, [přímo z příkazové řádky](https://developer.espressif.com/blog/getting-started-with-esp-idf/). 
+Samotný ESP-IDF framework se dá používat i jinak, než jen s pluginem do VSCode. Podporu pro něj má [Clion](https://developer.espressif.com/blog/2025/03/clion/), [Eclipse](https://developer.espressif.com/blog/2020/04/eclipse-plugin-for-esp-idf/) a v neposlední řadě ho můžete používat samostatně, [přímo z příkazové řádky](https://developer.espressif.com/blog/2024/07/getting-started-with-esp-idf/). 
 
 Nicméně, v tomto workshopu budeme používat výhradně **plugin do VSCode**.
 {{< /alert >}}

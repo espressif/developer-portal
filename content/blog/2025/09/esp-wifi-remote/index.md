@@ -203,4 +203,4 @@ The below tips emerge from this exploration:
 * [esp-wifi-remote in component registry](https://components.espressif.com/components/espressif/esp_wifi_remote)
 * [esp-hosted](https://github.com/espressif/esp-hosted-mcu)
 * [esp-extconn](https://github.com/espressif/esp-extconn/)
-* [ESP32-P4 connectivity options](https://developer.espressif.com/blog/wireless-connectivity-solutions-for-esp32-p4/)
+* [ESP32-P4 connectivity options](https://developer.espressif.com/blog/2024/09/wireless-connectivity-solutions-for-esp32-p4/)

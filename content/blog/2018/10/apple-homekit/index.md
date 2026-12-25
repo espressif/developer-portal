@@ -27,4 +27,4 @@ The SDK is available at:
 
 More Details:
 
-- [HomeKit On Espressif’s ESP32](/blog/homekit-on-espressifs-esp32)
+- [HomeKit On Espressif’s ESP32](/blog/2019/02/homekit-on-espressifs-esp32/)

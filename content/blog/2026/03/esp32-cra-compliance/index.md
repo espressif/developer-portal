@@ -184,7 +184,7 @@ Espressif maintains a comprehensive product security program. More details pleas
 
 Espressif provides processes, supported by transparent mechanisms and tools, to help OEMs implement vulnerability handling requirements ([Annex I Part II](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02024R2847-20241120#anx_I)) aligned with CRA:
 
-- [**SBOM (Software Bill of Materials) support**](https://developer.espressif.com/blog/software-bill-of-materials/) to track third-party components and assess vulnerability impact
+- [**SBOM (Software Bill of Materials) support**](https://developer.espressif.com/blog/2023/11/software-bill-of-materials/) to track third-party components and assess vulnerability impact
 
 - [**ESP-IDF Security Dashboard**](https://espressif.github.io/esp-idf-security-dashboard/) to monitor vulnerabilities, affected components, and fixes
 
@@ -192,7 +192,7 @@ Espressif provides processes, supported by transparent mechanisms and tools, to 
 
 - **Long-Term Support (LTS) releases** with sustained security updates and maintenance over defined support lifecycles, aligned with [Espressif support policy](https://github.com/espressif/esp-idf/blob/master/SUPPORT_POLICY.md) and defined maintenance periods
 
-- [**Secure OTA update mechanisms**](https://developer.espressif.com/blog/ota-updates-framework/) to enable authenticated, integrity-protected, and reliable delivery of security patches throughout the product lifecycle
+- [**Secure OTA update mechanisms**](https://developer.espressif.com/blog/2020/12/ota-updates-framework/) to enable authenticated, integrity-protected, and reliable delivery of security patches throughout the product lifecycle
 
 For additional details on vulnerability management and the security lifecycle for ESP32 products, see the related [blog.](https://developer.espressif.com/blog/2026/03/esp32-security-updates/)
 

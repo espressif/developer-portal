@@ -247,8 +247,8 @@ The SPIFFS component gives you a simple, partition-based filesystem for SPI NOR 
 
 ## Learn More
 
-- [How to use custom partition tables on ESP32](https://developer.espressif.com/blog/how-to-use-custom-partition-tables-on-esp32/) — define partitions including SPIFFS
-- [Using Lua as ESP-IDF component with ESP32](https://developer.espressif.com/blog/using-lua-as-esp-idf-component-with-esp32/) — uses SPIFFS to store Lua scripts
+- [How to use custom partition tables on ESP32](https://developer.espressif.com/blog/2021/02/how-to-use-custom-partition-tables-on-esp32/) — define partitions including SPIFFS
+- [Using Lua as ESP-IDF component with ESP32](https://developer.espressif.com/blog/2024/10/using-lua-as-esp-idf-component-with-esp32/) — uses SPIFFS to store Lua scripts
 
 ## Resources
 

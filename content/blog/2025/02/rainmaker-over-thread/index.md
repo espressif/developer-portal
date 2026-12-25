@@ -10,7 +10,7 @@ tags:
   - IoT
 ---
 
-[ESP RainMaker](https://developer.espressif.com/blog/esp-rainmaker/) is complete-yet-customizable IoT cloud platform software based on AWS Serverless architecture that simplifies the development of connected devices by providing device control and device management features. ESP RainMaker can be deployed in customers' own AWS accounts to achieve full autonomy and control for rapid development.
+[ESP RainMaker](https://developer.espressif.com/blog/2020/12/esp-rainmaker/) is complete-yet-customizable IoT cloud platform software based on AWS Serverless architecture that simplifies the development of connected devices by providing device control and device management features. ESP RainMaker can be deployed in customers' own AWS accounts to achieve full autonomy and control for rapid development.
 
 [Thread](https://threadgroup.org/), based on 802.15.4, is a low-power, secure, IP-based mesh networking protocol for IoT devices. It offers a secure, reliable, and scalable solution for connecting devices, enabling direct communication with each other and the Internet.
 
@@ -41,7 +41,7 @@ Additional benefits of using ESP RainMaker over Thread devices are:
 
 - Direct point-to-point communication with the cloud, enabling direct remote control and device management such as cloud-based fleet management and OTA.
 - Easy and secure network configuration with local and remote device control using phone apps.
-- Compatibility with any Thread Border Routers that support NAT64, such as Apple HomePod and [Espressif's Thread Border Router solution](https://developer.espressif.com/blog/espressif-thread-border-router/).
+- Compatibility with any Thread Border Routers that support NAT64, such as Apple HomePod and [Espressif's Thread Border Router solution](https://developer.espressif.com/blog/2023/06/espressif-thread-border-router/).
 - Supports a wide range of [smart home device types](https://docs.rainmaker.espressif.com/docs/product_overview/concepts/terminologies#devices), enabling rapid productization of Thread-based products.
 
 Thread device provisioning and control in the ESP RainMaker app:
@@ -66,7 +66,7 @@ The new [Network Provisioning](https://components.espressif.com/components/espre
 
 ### Thread Border Router Management
 
-A new device type in the ESP RainMaker ecosystem is based on the [ESP Thread Border Router](https://developer.espressif.com/blog/espressif-thread-border-router/), which supports the latest Thread 1.4 version:
+A new device type in the ESP RainMaker ecosystem is based on the [ESP Thread Border Router](https://developer.espressif.com/blog/2023/06/espressif-thread-border-router/), which supports the latest Thread 1.4 version:
 
 - Bi-directional IPv6 connectivity
 - Service Discovery

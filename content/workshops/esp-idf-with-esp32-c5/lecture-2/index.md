@@ -82,7 +82,7 @@ The bootloader uses the partition table to locate the application to boot and th
 For advanced use cases, developers can define custom partition tables in CSV format. This allows for additional partitions, such as extra `nvs` storage, `spiffs`, or `fat` filesystems, tailored to the application's needs. The custom CSV is specified in the project configuration, and ESP-IDF tools will flash and use it accordingly.
 
 >[!TIP]
-> If you want to dig deeper in the topics, you check the developer portal article [How to use custom partition tables on ESP32](https://developer.espressif.com/blog/how-to-use-custom-partition-tables-on-esp32/).
+> If you want to dig deeper in the topics, you check the developer portal article [How to use custom partition tables on ESP32](https://developer.espressif.com/blog/2021/02/how-to-use-custom-partition-tables-on-esp32/).
 
 We will create a custom partition table in [assignment 2.2](assignment-2-2/)
 

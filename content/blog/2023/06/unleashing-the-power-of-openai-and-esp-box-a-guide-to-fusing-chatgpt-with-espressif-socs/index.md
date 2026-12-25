@@ -483,7 +483,7 @@ Finally, the “*HTTP_EVENT_ON_FINISH *”event is used to handle the end of the
 
 ## Display
 
-For display we uses LVGL, an open-source embedded graphics library that is gaining popularity for its powerful and visually appealing features and low memory footprints. LVGL has also released a visual drag-and-drop UI editor called [SquareLine](https://squareline.io/) Studio. It’s a powerful tool that makes it easy to create beautiful GUIs for your applications.To integrate LVGL with your project, Espressif Systems provides an official [package manager](https://components.espressif.com/components/lvgl/lvgl) tool. This tool allows you to directly add LVGL and related porting components to your project, saving you time and effort. For more information follow the official [blogs](/blog/making-the-fancy-user-interface-on-esp-has-never-been-easier) and [documentations](https://docs.lvgl.io/master/index.html).
+For display we uses LVGL, an open-source embedded graphics library that is gaining popularity for its powerful and visually appealing features and low memory footprints. LVGL has also released a visual drag-and-drop UI editor called [SquareLine](https://squareline.io/) Studio. It’s a powerful tool that makes it easy to create beautiful GUIs for your applications.To integrate LVGL with your project, Espressif Systems provides an official [package manager](https://components.espressif.com/components/lvgl/lvgl) tool. This tool allows you to directly add LVGL and related porting components to your project, saving you time and effort. For more information follow the official [blogs](/blog/2022/09/making-the-fancy-user-interface-on-esp-has-never-been-easier/) and [documentations](https://docs.lvgl.io/master/index.html).
 
 ## Conclusion
 

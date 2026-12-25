@@ -22,10 +22,10 @@ ESP RainMaker is a collection of [device-agent SDK](https://github.com/espressif
 
 The various articles for RainMaker are available here:
 
-- [Introducing ESP RainMaker](/blog/introducing-esp-rainmaker)
-- [RainMaker Projects: Firmware Considerations](/blog/rainmaker-projects-firmware-considerations)
-- [OTA Firmware Upgrades with ESP RainMaker](/blog/ota-firmware-upgrades-with-esp-rainmaker)
-- [ESP RainMaker and Serverless](/blog/esp-rainmaker-and-serverless)
-- [3rd Party Integrations in ESP RainMaker](/blog/3rd-party-integrations-in-esp-rainmaker)
-- [ESP RainMaker now in Arduino](/blog/esp-rainmaker-now-in-arduino)
-- [New Features in ESP RainMaker](/blog/new-features-in-esp-rainmaker)
+- [Introducing ESP RainMaker](/blog/2020/04/introducing-esp-rainmaker/)
+- [RainMaker Projects: Firmware Considerations](/blog/2020/05/rainmaker-projects-firmware-considerations/)
+- [OTA Firmware Upgrades with ESP RainMaker](/blog/2020/05/ota-firmware-upgrades-with-esp-rainmaker/)
+- [ESP RainMaker and Serverless](/blog/2020/05/esp-rainmaker-and-serverless/)
+- [3rd Party Integrations in ESP RainMaker](/blog/2020/06/3rd-party-integrations-in-esp-rainmaker/)
+- [ESP RainMaker now in Arduino](/blog/2021/06/esp-rainmaker-now-in-arduino/)
+- [New Features in ESP RainMaker](/blog/2021/06/new-features-in-esp-rainmaker/)

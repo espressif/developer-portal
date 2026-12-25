@@ -105,7 +105,7 @@ Platform features (secure boot, flash encryption, eFuse keys, ESP-IDF patches, O
 | [EU Cyber Resilience Act: Vulnerability Reporting Obligations](https://developer.espressif.com/blog/2026/09/esp32-cra-obligations-and-deadlines/) | Article 14, SRP, products already on market, OEM FAQ |
 | [ESP32 RED DA / EN 18031 Compliance Guide](https://developer.espressif.com/blog/2025/04/esp32-red-da-en18031-compliance-guide/) | Radio equipment before full CRA application |
 | [Staying Ahead with ESP32 Security Updates](https://developer.espressif.com/blog/2026/03/esp32-security-updates/) | Dashboard, SBOM, LTS, OTA |
-| [Software Bill of Materials](https://developer.espressif.com/blog/software-bill-of-materials/) | SBOM generation and dependency tracking |
+| [Software Bill of Materials](https://developer.espressif.com/blog/2023/11/software-bill-of-materials/) | SBOM generation and dependency tracking |
 
 EU primary sources: [Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj/eng), [Commission CRA policy](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act), [CRA implementation FAQ](https://digital-strategy.ec.europa.eu/en/library/cyber-resilience-act-implementation-frequently-asked-questions).
 
