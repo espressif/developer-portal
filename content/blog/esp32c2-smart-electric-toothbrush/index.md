@@ -156,23 +156,23 @@ Please see the video below for a closer look at the final product in action.
 
 - 3-minute regular brushing.
 
-![3-minute Regular Brushing](./img/3-minute-regular-brushing.gif "3-minute Regular Brushing")
+{{< video src="video/3-minute-regular-brushing.mp4" caption="3-minute Regular Brushing" >}}
 
 - Double click the button to switch four gear to switch the vibration intensity.
 
-![Switch Modes](./img/switch-modes.gif "Switch Modes")
+{{< video src="video/switch-modes.mp4" caption="Switch Modes" >}}
 
 - Long press the button to power on and power off to saving power consumption.
 
-![Power On](./img/power-on-off.gif "Power On")
+{{< video src="video/power-on-off.mp4" caption="Power On" >}}
 
 - Lithium battery power supply and wireless charging.
 
-![Charging](./img/charging.gif "Charging")
+{{< video src="video/charging.mp4" caption="Charging" >}}
 
 - Feature to view the battery, time, animation, Bluetooth and Wi-Fi connect to network status through the LCD screen.
 
-![LCD Display](./img/display.gif "LCD Dispaly")
+{{< video src="video/display.mp4" caption="LCD Display" >}}
 
 ## Interactive Functions
 
@@ -184,9 +184,9 @@ Once the ESP-Toothbrush is connected to WiFi, it can be controlled via the ESP-R
 -  **Brushing Duration Setting:** Customize the brushing duration according to user preferences.
 -  **Brushing History Tracking:** Record daily brushing time and duration, with data stored for up to a month.
 
-![ESP-Rainmaker Controller](./img/rainmaker-controller.gif "ESP-Rainmaker Controller")
+{{< video src="video/rainmaker-controller.mp4" caption="ESP-Rainmaker Controller" >}}
 
-![ESP-Rainmaker Duration](./img/rainmaker-duration.gif "ESP-Rainmaker Duration")
+{{< video src="video/rainmaker-duration.mp4" caption="ESP-Rainmaker Duration" >}}
 
 ## Conclusion
 
