@@ -40,7 +40,7 @@ Use the [ESP-IDF Security Dashboard](https://espressif.github.io/esp-idf-securit
 - **Tracking patched versions**
 - **Performing periodic firmware audits**
 
-While the dashboard provides visibility into known ESP-IDF vulnerabilities, understanding your full exposure requires a complete inventory of your firmware components. The [`esp-idf-sbom`](https://github.com/espressif/esp-idf-sbom) tool generates a Software Bill of Materials (SBOM) for your project, enabling you to cross-reference your actual dependencies against the dashboard data. For a detailed guide on generating and managing SBOMs, see the [Software Bill of Materials]({{< relref "/blog/software-bill-of-materials" >}}) blog post.
+While the dashboard provides visibility into known ESP-IDF vulnerabilities, understanding your full exposure requires a complete inventory of your firmware components. The [`esp-idf-sbom`](https://github.com/espressif/esp-idf-sbom) tool generates a Software Bill of Materials (SBOM) for your project, enabling you to cross-reference your actual dependencies against the dashboard data. For a detailed guide on generating and managing SBOMs, see the [Software Bill of Materials]({{< relref "/blog/2023/11/software-bill-of-materials" >}}) blog post.
 
 This visibility is essential for **ongoing vulnerability management** required under CRA, [RED-DA]({{< relref "/blog/2025/04/esp32-red-da-en18031-compliance-guide" >}}) and similar global frameworks. Once a vulnerability is identified via the dashboard, the next step is obtaining a stable, secure patch.
 
@@ -64,7 +64,7 @@ ESP-IDF includes the `esp_https_ota` component, which supports:
 * **Rollback Protection:** Preventing the device from being downgraded to a vulnerable version.
 * **Anti-rollback:** Ensuring that a device cannot be updated to an older, insecure firmware version.
 
-For a deep dive into the OTA updates framework internals including partition layout, rollback, and anti-rollback mechanisms, see the [OTA Updates Framework]({{< relref "/blog/ota-updates-framework" >}}) blog post.
+For a deep dive into the OTA updates framework internals including partition layout, rollback, and anti-rollback mechanisms, see the [OTA Updates Framework]({{< relref "/blog/2020/12/ota-updates-framework" >}}) blog post.
 
 Implementing these features ensures that when a patch is ready, it can be deployed safely and reliably.
 

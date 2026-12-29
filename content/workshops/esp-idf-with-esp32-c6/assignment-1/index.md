@@ -60,7 +60,7 @@ ESP-IDF is a **standalone framework** that can be used without VSCode and plugin
 The ESP-IDF VSCode plugin is a **wrapper/adapter** that makes ESP-IDF functionality available in VSCode. In other words, it connects VSCode and the ESP-IDF framework: it creates a GUI in the form of *ESP-IDF Explorer* and at the same time ensures that the buttons perform their function, the output of commands is correctly displayed in VSCode, that the framework configuration is correctly reflected and so on. However, it needs the framework that runs in the background to function.
 
 {{< alert icon="circle-info">}}
-The ESP-IDF framework itself can be used in other ways than just with the VSCode plugin. It has support for [Clion](https://developer.espressif.com/blog/clion/), [Eclipse](https://developer.espressif.com/blog/eclipse-plugin-for-esp-idf/), and last but not least, you can use it standalone, [directly from the command line](https://developer.espressif.com/blog/getting-started-with-esp-idf/).
+The ESP-IDF framework itself can be used in other ways than just with the VSCode plugin. It has support for [Clion](https://developer.espressif.com/blog/2025/03/clion/), [Eclipse](https://developer.espressif.com/blog/2020/04/eclipse-plugin-for-esp-idf/), and last but not least, you can use it standalone, [directly from the command line](https://developer.espressif.com/blog/2024/07/getting-started-with-esp-idf/).
 
 However, in this workshop we will be using exclusively the **VSCode plugin**.
 {{< /alert >}}

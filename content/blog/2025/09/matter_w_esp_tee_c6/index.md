@@ -38,7 +38,7 @@ The **ESP-TEE** framework extends the capabilities of the **ESP32 series SoCs** 
 
 ## Securing Matter Keys with ESP-TEE
 
-As explained in [this article on the Matter Security Model](https://developer.espressif.com/blog/matter-security-model/), Matter devices have two primary types of keys that can be protected with ESP-TEE:
+As explained in [this article on the Matter Security Model](https://developer.espressif.com/blog/2022/02/matter-security-model/), Matter devices have two primary types of keys that can be protected with ESP-TEE:
 
 - **Device Attestation Certificate (DAC)** keys - Typically programmed once per device in the factory and used during device commissioning to establish device identity and authenticity.
 - **Node Operational Certificate (NOC)** keys - Generated at runtime by the device whenever it joins a Matter Fabric and used for session establishment throughout the device's operational lifetime.
@@ -278,7 +278,7 @@ The convergence of Matter’s interoperability with ESP-TEE’s trusted security
     src="../../../announcing-esp-zerocode/img/announcing-1.webp"
     >}}
 
-Looking ahead, ESP-TEE security will become seamlessly integrated with Espressif's [ESP ZeroCode](https://developer.espressif.com/blog/announcing-esp-zerocode/) platform, where enabling enterprise-grade security becomes as simple as checking a checkbox in the web interface. The TEE binary becomes a part of the system firmware, managed entirely by Espressif with automatic OTA updates for security fixes and features.
+Looking ahead, ESP-TEE security will become seamlessly integrated with Espressif's [ESP ZeroCode](https://developer.espressif.com/blog/2023/08/announcing-esp-zerocode/) platform, where enabling enterprise-grade security becomes as simple as checking a checkbox in the web interface. The TEE binary becomes a part of the system firmware, managed entirely by Espressif with automatic OTA updates for security fixes and features.
 
 The rest of the development process remains exactly the same - developers simply enable ESP-TEE in the [ZeroCode console](https://zerocode.espressif.com/) and continue focusing on their device logic and product functionality while Espressif handles all underlying security infrastructure, ultimately delivering PSA-L2 certification-ready Matter devices without any additional effort.
 

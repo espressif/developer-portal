@@ -528,5 +528,5 @@ The ESP32 port in Zephyr RTOS has variety of booting options.
 
 - [Zephyr RTOS and ESP32](https://www.zephyrproject.org/zephyr-rtos-on-esp32/)
 - [ESP32's memory map](https://developer.espressif.com/blog/2024/08/esp32-memory-map-101/)
-- [ESP32 Programmers memory model](https://developer.espressif.com/blog/esp32-programmers-memory-model/)
+- [ESP32 Programmers memory model](https://developer.espressif.com/blog/2020/07/esp32-programmers-memory-model/)
 - [ESP32-S3 Technical Reference Manual](https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf)

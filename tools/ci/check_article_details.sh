@@ -171,9 +171,11 @@ collect_changed_files() {
   git diff --name-status "$base_ref"...HEAD \
     | grep -E '^[MR][0-9]*[[:space:]]+content/(blog|workshops)/.*/index\.md' \
     | awk '
-        $1=="M" {print $2}
-        $1 ~ /^R/ && $1!="R100" {print $3}
-      ' > "$TEMP_DIR/index-updated.txt" || true
+        $1=="M" {print $2 "\t" $2}
+        $1 ~ /^R/ && $1!="R100" {print $2 "\t" $3}
+      ' > "$TEMP_DIR/index-updated-pairs.txt" || true
+
+  cut -f2 "$TEMP_DIR/index-updated-pairs.txt" > "$TEMP_DIR/index-updated.txt" || true
 
   echo
   echo "List of updated index files:"
@@ -660,35 +662,39 @@ validate_author_presence() {
 collect_updated_articles_body_only() {
   local base_ref="$1"
   local output_file="${3:-$TEMP_DIR/index-updated-body.txt}"
+  local merge_base
+  merge_base=$(git merge-base "$base_ref" HEAD)
 
   > "$output_file"  # Clear output file
 
-  while IFS= read -r file; do
+  while IFS=$'\t' read -r old_file new_file; do
     # Skip empty lines
-    [[ -z "$file" ]] && continue
+    [[ -z "$old_file" || -z "$new_file" ]] && continue
 
-    # Get the diff for this specific file
+    # Get the diff between the base blob (old path) and HEAD blob (new path)
     local diff_output
-    diff_output=$(git diff -U0 "$base_ref"...HEAD -- "$file")
+    diff_output=$(git diff -U0 "${merge_base}:${old_file}" "HEAD:${new_file}")
 
     # Flag to track if we found changes in frontmatter
     local has_frontmatter_changes=false
+
+    # Get the frontmatter end line from the original file (avoid early exit to prevent SIGPIPE on git show)
+    local frontmatter_end
+    frontmatter_end=$(git show "${merge_base}:${old_file}" | awk '
+      BEGIN { count=0 }
+      NR == 1 { sub(/^\xef\xbb\xbf/, "") }
+      { sub(/\r$/, "") }
+      /^---$/ { count++; if (count == 2) { print NR } }
+    ')
+
+    # If we couldn't find frontmatter end, assume no frontmatter
+    [[ -z "$frontmatter_end" ]] && frontmatter_end=0
 
     # Parse the diff output looking for change hunks
     while IFS= read -r line; do
       # Look for hunk headers like @@ -1,5 +1,5 @@
       if [[ "$line" =~ ^@@\ -([0-9]+) ]]; then
         local start_line="${BASH_REMATCH[1]}"
-
-        # Get the frontmatter end line from the original file
-        local frontmatter_end
-        frontmatter_end=$(git show "$base_ref:$file" | awk '
-          BEGIN { count=0 }
-          /^---$/ { count++; if(count==2) { print NR; exit } }
-        ')
-
-        # If we couldn't find frontmatter end, assume no frontmatter
-        [[ -z "$frontmatter_end" ]] && frontmatter_end=0
 
         # If this hunk starts within the frontmatter section (line 1 to frontmatter_end)
         if [[ $start_line -le $frontmatter_end ]]; then
@@ -700,9 +706,9 @@ collect_updated_articles_body_only() {
 
     # If no frontmatter changes detected, add to output
     if [[ "$has_frontmatter_changes" == false ]]; then
-      echo "$file" >> "$output_file"
+      echo "$new_file" >> "$output_file"
     fi
-  done < "$TEMP_DIR/index-updated.txt"
+  done < "$TEMP_DIR/index-updated-pairs.txt"
 
   echo
   echo "List of updated articles with body-only changes:"
@@ -790,48 +796,113 @@ validate_aliases_in_renamed_articles() {
   echo "Validating aliases in renamed articles for URL redirects..."
 
   local job_error=0
+  local HUGO_ALIAS_CONTENT="${TEMP_DIR}/alias-content"
+  local HUGO_ALIAS_PUBLIC="${TEMP_DIR}/alias-public"
+  local HUGO_ALIAS_LOG="${TEMP_DIR}/alias-hugo.log"
+  local ALIAS_BASE_URL="https://example.org/"
+  local has_valid_articles=0
 
+  mkdir -p "$HUGO_ALIAS_CONTENT"
+
+  # Stage only renamed article folders for a fast, isolated Hugo build
   while IFS='>' read -r old_name new_name; do
-    old_name=$(echo "$old_name" | xargs)   # trim spaces
+    old_name=$(echo "$old_name" | xargs)
     new_name=$(echo "$new_name" | xargs)
+    [[ -z "$old_name" || -z "$new_name" ]] && continue
 
-    index_file="$new_name"
+    if [[ ! -f "$new_name" ]]; then
+      echo
+      echo "Article: $new_name"
+      echo "❌ index.md not found at $new_name"
+      job_error=1
+      continue
+    fi
+
+    local new_dir rel_dir
+    new_dir="$(dirname "$new_name")"
+    rel_dir="${new_dir#content/}"
+    mkdir -p "$HUGO_ALIAS_CONTENT/$rel_dir"
+    cp -r "$new_dir"/. "$HUGO_ALIAS_CONTENT/$rel_dir/"
+    has_valid_articles=1
+  done < "$TEMP_DIR/folders-renamed.txt"
+
+  if [[ "$has_valid_articles" -eq 0 ]]; then
+    return 1
+  fi
+
+  # Build renamed articles into a temporary destination directory
+  if ! hugo \
+    --environment preview \
+    --contentDir "$HUGO_ALIAS_CONTENT" \
+    --destination "$HUGO_ALIAS_PUBLIC" \
+    --baseURL "$ALIAS_BASE_URL" \
+    > "$HUGO_ALIAS_LOG" 2>&1; then
+    echo "❌ Hugo build failed while validating alias redirects:"
+    cat "$HUGO_ALIAS_LOG"
+    return 1
+  fi
+
+  # Verify that each old URL produces a working redirect to the new URL
+  while IFS='>' read -r old_name new_name; do
+    old_name=$(echo "$old_name" | xargs)
+    new_name=$(echo "$new_name" | xargs)
+    [[ -z "$old_name" || -z "$new_name" || ! -f "$new_name" ]] && continue
+
+    local old_url new_url redirect_html target_html expected_target redirect_target
+    old_url="$(dirname "$old_name" | sed 's:^content::')/"
+    new_url="$(dirname "$new_name" | sed 's:^content::')/"
+    redirect_html="${HUGO_ALIAS_PUBLIC}${old_url}index.html"
+    target_html="${HUGO_ALIAS_PUBLIC}${new_url}index.html"
+    expected_target="${ALIAS_BASE_URL}${new_url#/}"
 
     echo
-    echo "Article: $index_file"
+    echo "Article: $new_name"
 
-    if [ ! -f "$index_file" ]; then
-      echo "❌ index.md not found in $new_name"
+    local invalid_aliases
+    invalid_aliases=$(awk '
+      /^---$/ { fm++; next }
+      fm != 1 { next }
+      /^aliases:/ { in_aliases=1; next }
+      in_aliases && /^[A-Za-z0-9_-]+:/ { in_aliases=0 }
+      in_aliases && /^[[:space:]]*-[[:space:]]*/ {
+        sub(/^[[:space:]]*-[[:space:]]*["\047]?/, "")
+        if ($0 !~ /^\//) print
+      }
+    ' "$new_name")
+
+    if [[ -n "$invalid_aliases" ]]; then
+      echo "❌ All aliases must start with '/'. Found: $invalid_aliases"
       job_error=1
+      continue
     fi
 
-    alias_path=$(dirname "$old_name" | sed 's:^content::')
-
-    if ! awk -v alias="$alias_path" '
-        # Detect aliases: section
-        $0 ~ /^aliases:/ { in_aliases=1; next }
-
-        # Stop when a new YAML root key starts
-        in_aliases && $0 ~ /^[A-Za-z0-9_-]+:/ { in_aliases=0 }
-
-        # Check only bullet lines: "- something"
-        in_aliases && $0 ~ /^[[:space:]]*-/ {
-            if (index($0, alias) > 0) {
-                found=1
-            }
-        }
-
-        END { exit(!found) }
-    ' "$index_file"
-    then
-        echo "❌ Missing or incorrect alias for old URL redirects"
-        echo "   Expected in YAML header:"
-        echo "aliases:"
-        echo "  - $alias_path"
-        job_error=1
-    else
-        echo "Alias validated successfully."
+    if [[ ! -f "$redirect_html" ]]; then
+      echo "❌ Missing or broken alias redirect for old URL: $old_url"
+      echo "   Expected in YAML header:"
+      echo "aliases:"
+      echo "  - $old_url"
+      job_error=1
+      continue
     fi
+
+    redirect_target=$(sed -nE 's/.*http-equiv="refresh"[[:space:]]+content="[0-9]+;[[:space:]]*url=([^"]+)".*/\1/p' "$redirect_html")
+    redirect_target="${redirect_target%%$'\n'*}"
+
+    if [[ "$redirect_target" != "$expected_target" ]]; then
+      echo "❌ Alias redirect for $old_url does not point to the expected URL."
+      echo "   Expected: $expected_target"
+      echo "   Actual:   ${redirect_target:-<no meta refresh redirect found>}"
+      job_error=1
+      continue
+    fi
+
+    if [[ ! -f "$target_html" ]]; then
+      echo "❌ Redirect target page was not generated: $new_url"
+      job_error=1
+      continue
+    fi
+
+    echo "Alias redirect validated successfully: $old_url -> $new_url"
   done < "$TEMP_DIR/folders-renamed.txt"
 
   if [ "$job_error" -eq 0 ]; then

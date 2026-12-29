@@ -64,6 +64,6 @@ Follow the [migration guide](https://docs.espressif.com/projects/espressif-ide/e
 
 ## Using CLion as an alternative
 
-If you prefer JetBrains IDEs, [CLion](https://www.jetbrains.com/clion/) also supports ESP-IDF projects. Because ESP-IDF projects use CMake, you can open an existing project in CLion without converting it, and then build and flash it from the IDE. For debugging, CLion includes a dedicated ESP-IDF debug profile. To get started, see the [CLion documentation](https://www.jetbrains.com/help/clion/esp-idf.html) or the tutorial [Working with ESP-IDF in CLion](/blog/clion/). For AI-assisted development, CLion supports coding agents through [JetBrains Air](https://www.jetbrains.com/air/).
+If you prefer JetBrains IDEs, [CLion](https://www.jetbrains.com/clion/) also supports ESP-IDF projects. Because ESP-IDF projects use CMake, you can open an existing project in CLion without converting it, and then build and flash it from the IDE. For debugging, CLion includes a dedicated ESP-IDF debug profile. To get started, see the [CLion documentation](https://www.jetbrains.com/help/clion/esp-idf.html) or the tutorial [Working with ESP-IDF in CLion](/blog/2025/03/clion/). For AI-assisted development, CLion supports coding agents through [JetBrains Air](https://www.jetbrains.com/air/).
 
 We want to thank everyone who has used, contributed to, and reported issues for Espressif-IDE.
