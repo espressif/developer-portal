@@ -32,10 +32,21 @@ build() (
   hugo --gc --minify --environment staging --baseURL "${DOCS_PREVIEW_URL_BASE}/${CI_COMMIT_REF_SLUG}" &
   pid=$!
   peak=0
+  next_report=10
   while kill -0 "$pid" 2>/dev/null; do
-    if [[ -r /proc/$pid/status ]]; then
-      hwm=$(awk '/^VmHWM:/ {print $2}' "/proc/$pid/status" 2>/dev/null || true)
-      if (( ${hwm:-0} > peak )); then peak=$hwm; fi
+    # The process may exit between kill -0 and reading its status.
+    if read -r rss hwm < <(awk '
+      /^VmRSS:/ { rss = $2 }
+      /^VmHWM:/ { hwm = $2 }
+      END { if (rss && hwm) print rss, hwm }
+    ' "/proc/$pid/status" 2>/dev/null); then
+      if (( hwm > peak )); then peak=$hwm; fi
+      if (( SECONDS >= next_report )); then
+        awk -v mode="$mode" -v elapsed="$SECONDS" -v rss="$rss" -v peak="$peak" '
+          BEGIN { printf "%s: elapsed=%ds rss=%.1fMiB peak_rss=%.1fMiB\n", mode, elapsed, rss/1024, peak/1024 }
+        '
+        next_report=$((next_report + 10))
+      fi
     fi
     sleep 1
   done
