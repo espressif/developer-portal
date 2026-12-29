@@ -858,6 +858,24 @@ validate_aliases_in_renamed_articles() {
     echo
     echo "Article: $new_name"
 
+    local invalid_aliases
+    invalid_aliases=$(awk '
+      /^---$/ { fm++; next }
+      fm != 1 { next }
+      /^aliases:/ { in_aliases=1; next }
+      in_aliases && /^[A-Za-z0-9_-]+:/ { in_aliases=0 }
+      in_aliases && /^[[:space:]]*-[[:space:]]*/ {
+        sub(/^[[:space:]]*-[[:space:]]*["\047]?/, "")
+        if ($0 !~ /^\//) print
+      }
+    ' "$new_name")
+
+    if [[ -n "$invalid_aliases" ]]; then
+      echo "❌ All aliases must start with '/'. Found: $invalid_aliases"
+      job_error=1
+      continue
+    fi
+
     if [[ ! -f "$redirect_html" ]]; then
       echo "❌ Missing or broken alias redirect for old URL: $old_url"
       echo "   Expected in YAML header:"
