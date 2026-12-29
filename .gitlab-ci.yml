@@ -16,3 +16,23 @@ stages:
   - comment_preview
   - sync_github
   - comment_github
+
+diagnose_hugo_memory:
+  stage: build_hugo
+  image: hugomods/hugo:debian-base-0.161.1
+  tags: [build_docs]
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "ci/reproduce-hugo-memory"'
+      when: manual
+      allow_failure: true
+  variables:
+    GIT_SUBMODULE_STRATEGY: none
+    GIT_STRATEGY: clone
+  script:
+    - |
+      if ! command -v git >/dev/null; then
+        apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+      fi
+    - bash tools/ci/diagnose_hugo_memory.sh
+  after_script:
+    - bash tools/ci/diagnose_hugo_memory.sh --snapshot
