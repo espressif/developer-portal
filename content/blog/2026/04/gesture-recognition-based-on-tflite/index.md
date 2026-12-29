@@ -4,7 +4,7 @@ date: 2026-04-10
 summary: "This article demonstrates how to implement gesture recognition using TensorFlow Lite Micro on Espressif SoCs. It covers the complete workflow from data collection and model training to model deployment, showcasing TensorFlow Lite Micro's applications in edge AI."
 authors:
   - yan-ke
-tags: 
+tags:
   - Edge computing
   - Deep learning
   - AI
@@ -75,17 +75,9 @@ height=420
 caption="Data Collection"
     >}}
 
-{{< figure
-src="./img/counterclockwise.gif"
-height=420
-caption="Counterclockwise Gesture"
-    >}}
+{{< video src="video/counterclockwise.mp4" caption="Counterclockwise Gesture" >}}
 
-{{< figure
-src="./img/v.gif"
-height=420
-caption="V-shape Gesture"
-    >}}
+{{< video src="video/v.mp4" caption="V-shape Gesture" >}}
 
 ### Data Preprocessing
 
