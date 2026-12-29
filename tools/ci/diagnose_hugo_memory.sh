@@ -23,8 +23,9 @@ build() (
   # Keep generated images, HTTP caches and output separate between trials.
   export HUGO_CACHEDIR="$work/$mode/cache" HUGO_RESOURCEDIR="$work/$mode/resources"
   export HUGO_PUBLISHDIR="$work/$mode/public"
-  if [[ $mode == tuned ]]; then
-    export GOMEMLIMIT="${TEST_MEMORY_LIMIT:-$budget}" GOMAXPROCS=2 HUGO_MEMORYLIMIT=0.5
+  # Only the tuned build inherits the two Go settings from GitLab CI.
+  if [[ $mode == baseline ]]; then
+    unset GOMEMLIMIT GOMAXPROCS
   fi
   echo "$mode: GOMEMLIMIT=${GOMEMLIMIT:-unset} GOMAXPROCS=${GOMAXPROCS:-unset} HUGO_MEMORYLIMIT=${HUGO_MEMORYLIMIT:-unset}"
   snapshot
@@ -60,18 +61,6 @@ build() (
 echo "Runner $CI_RUNNER_ID"
 hugo version
 snapshot
-# Use 75% of a smaller container limit, with a 3 GiB ceiling.
-budget=3GiB
-for file in /sys/fs/cgroup/memory.max /sys/fs/cgroup/memory/memory.limit_in_bytes; do
-  if [[ -r $file ]]; then
-    limit=$(cat "$file")
-    if [[ $limit =~ ^[0-9]+$ ]] && (( limit < 4294967296 )); then
-      budget="$((limit / 4 * 3))B"
-    fi
-    break
-  fi
-done
-
 revision=205bf2637ff5dfce00cfd305c12c3d39f6e749ce
 work=$(mktemp -d)
 git fetch --depth=1 origin "$revision"

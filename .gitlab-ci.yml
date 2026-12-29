@@ -28,6 +28,8 @@ diagnose_hugo_memory:
   variables:
     GIT_SUBMODULE_STRATEGY: none
     GIT_STRATEGY: clone
+    GOMEMLIMIT: "6GiB"
+    GOMAXPROCS: "4"
   script:
     - |
       if ! command -v git >/dev/null; then
