@@ -6,6 +6,8 @@ build_hugo:
   rules:
     !reference [.default-rules, rules]
   variables:
+    GOMEMLIMIT: "6GiB"
+    GOMAXPROCS: "4"
     GIT_SUBMODULE_STRATEGY: recursive
     NAME: "${CI_COMMIT_REF_SLUG}"
   before_script:

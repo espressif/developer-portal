@@ -38,12 +38,8 @@ default:
 # Define the reusable rule sets
 .default-rules:
   rules:
-    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "ci/reproduce-hugo-memory"'
-      when: never
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
 .label-based-rules:
   rules:
-    - if: '$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME == "ci/reproduce-hugo-memory"'
-      when: never
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_LABELS =~ /GitHub-Sync-Merge/ && $CI_MERGE_REQUEST_LABELS !~ /GitHub-Edit/'
