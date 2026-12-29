@@ -125,13 +125,46 @@ jobs:
                 repo: context.repo.repo
               });
 
+              const fs = require('fs');
+              const baseUrl = process.env.HUGO_BASEURL;
+              const maxArticles = 3;
+
+              let articles = [];
+              try {
+                articles = fs.readFileSync('pr_articles.txt', 'utf8')
+                  .split('\n')
+                  .map(line => line.trim())
+                  .filter(Boolean);
+              } catch (error) {
+                core.info(`No article list available: ${error.message}`);
+              }
+
+              const heading = '🎉 A preview for this PR is available at:';
+              const lines = [`${heading} ${baseUrl}`];
+
+              if (articles.length) {
+                lines.push('', '**Added or updated:**', '');
+                for (const path of articles.slice(0, maxArticles)) {
+                  lines.push(`- [${path.replace(/\/$/, '')}](${baseUrl}${path})`);
+                }
+                if (articles.length > maxArticles) {
+                  lines.push(`- and ${articles.length - maxArticles} more`);
+                }
+              }
+
+              lines.push(
+                '',
+                '> [!WARNING]',
+                ">This link is **for review only** and will expire after merge. " +
+                  "Don't share it publicly."
+              );
+
               // Define the comment body
-              const commentBody = `🎉 A preview for this PR is available at: ${process.env.HUGO_BASEURL}
-              \n\n> [!WARNING]\n>This link is **for review only** and will expire after merge. Don't share it publicly.`;
+              const commentBody = lines.join('\n');
 
               // Look for an existing comment containing the specific text
               const existingComment = comments.find(comment =>
-                comment.body.includes("🎉 A preview for this PR is available at:")
+                comment.body.includes(heading)
               );
 
               if (existingComment) {
