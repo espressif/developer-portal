@@ -23,13 +23,13 @@ More Events
 
 {{< article link="/blog/2026/12/linux-on-esp32-s31/" showSummary=true compactSummary=true >}}
 <br>
-{{< article link="/blog/2026/11/introducing-esp-zerocode-ai/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/12/esp32-rainmaker-espweaver/" showSummary=true compactSummary=true >}}
 <br>
-{{< article link="/blog/2026/11/own-your-iot-cloud-esp-rainmaker-neo/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/12/esp-minihub-local-smart-home-hub/" showSummary=true compactSummary=true >}}
 
 ## Featured Community Articles
 
-{{< article link="/blog/2026/11/preparing-video-for-esp32-displays/" showSummary=true compactSummary=true >}}
+{{< article link="/blog/2026/12/fail-safe-watering-controller-esp-idf/" showSummary=true compactSummary=true >}}
 
 <br>
 {{< button href="blog/" target="_self" >}}
